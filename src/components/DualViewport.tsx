@@ -3,6 +3,7 @@ import { Columns2, Download, FolderOpen, Grid3X3, Layers, Maximize2, SplitSquare
 import { buildAsepriteBinary } from '@/pixel-engine/asepriteWriter';
 import { scalePixelArt } from '@/pixel-engine/effects';
 import { clampZoom, useStudioStore, type TouchupDelta } from '@/store/useStudioStore';
+import { useLayoutStore } from '@/store/useLayoutStore';
 import { hexToRgb, rgbToHex } from '@/pixel-engine/palettes';
 import type { GridConfig, ViewMode } from '@/types/studio';
 import { mergeTouchupsIntoBuffer, saveBinaryFile, savePngBuffer } from '@/utils/exportFiles';
@@ -305,6 +306,10 @@ export const DualViewport: React.FC = () => {
   const selection = useStudioStore((s) => s.selection);
   const selectionTolerance = useStudioStore((s) => s.selectionTolerance);
   const touchupEdits = useStudioStore((s) => s.touchupEdits);
+  const canvasBg = useLayoutStore((s) => s.preferences.canvasBg);
+
+  const canvasBgColor =
+    canvasBg === 'light' ? '#cbd5e1' : canvasBg === 'neutral' ? '#475569' : '#111419';
 
   const setImage = useStudioStore((s) => s.setImage);
   const setZoom = useStudioStore((s) => s.setZoom);
@@ -532,11 +537,20 @@ export const DualViewport: React.FC = () => {
     return () => cancelAnimationFrame(raf);
   }, [redrawAll]);
 
-  // Redraw on container resize
+  // Redraw on container resize (with size guard to prevent resize loops)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(() => {
+    let lastW = -1;
+    let lastH = -1;
+    const observer = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect) return;
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (w === lastW && h === lastH) return;
+      lastW = w;
+      lastH = h;
       requestAnimationFrame(redrawAll);
     });
     observer.observe(el);
@@ -1138,7 +1152,7 @@ export const DualViewport: React.FC = () => {
                 type="button"
                 disabled={!image}
                 onClick={() => setZoom(preset)}
-                className={`rounded px-1.5 py-0.5 font-mono text-[11px] transition disabled:opacity-40 cursor-pointer ${
+                className={`rounded px-1.5 py-0.5 font-mono text-[0.78rem] transition disabled:opacity-40 cursor-pointer ${
                   Math.abs(zoom - preset) < 0.01
                     ? 'bg-sky-600 text-white'
                     : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
@@ -1166,7 +1180,7 @@ export const DualViewport: React.FC = () => {
               onChange={(e) => setQuickScale(e.target.value as typeof quickScale)}
               disabled={!processed}
               title="Escala de exportación rápida"
-              className="bg-transparent font-mono text-[11px] text-slate-300 focus:outline-none disabled:opacity-40"
+              className="bg-transparent font-mono text-[0.78rem] text-slate-300 focus:outline-none disabled:opacity-40"
             >
               <option value="1" className="bg-[#181c24]">1×</option>
               <option value="2" className="bg-[#181c24]">2×</option>
@@ -1179,7 +1193,7 @@ export const DualViewport: React.FC = () => {
               disabled={!processed}
               onClick={handleQuickExportPng}
               title="Exportar imagen actual como PNG"
-              className="inline-flex items-center gap-1 rounded bg-sky-600/80 px-1.5 py-0.5 text-[11px] font-medium text-white hover:bg-sky-500 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded bg-sky-600/80 px-1.5 py-0.5 text-[0.78rem] font-medium text-white hover:bg-sky-500 disabled:opacity-40 cursor-pointer"
             >
               <Download className="h-3 w-3" />
               PNG
@@ -1189,7 +1203,7 @@ export const DualViewport: React.FC = () => {
               disabled={!processed}
               onClick={handleQuickExportAseprite}
               title="Exportar imagen actual como .aseprite"
-              className="inline-flex items-center gap-1 rounded border border-sky-500/50 bg-sky-500/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-200 hover:bg-sky-500/25 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded border border-sky-500/50 bg-sky-500/15 px-1.5 py-0.5 text-[0.78rem] font-medium text-sky-200 hover:bg-sky-500/25 disabled:opacity-40 cursor-pointer"
             >
               <Layers className="h-3 w-3" />
               .ase
@@ -1227,8 +1241,11 @@ export const DualViewport: React.FC = () => {
         ) : viewMode === 'side-by-side' ? (
           <div className="grid flex-1 grid-cols-2 divide-x divide-slate-800 overflow-hidden">
             {/* Left Viewport: Original */}
-            <div className="relative flex flex-col overflow-hidden bg-[#111419]">
-              <div className="pointer-events-none absolute top-2.5 left-3 z-10 rounded bg-black/60 px-2 py-0.5 text-[11px] font-medium text-slate-300 backdrop-blur-sm">
+            <div
+              style={{ backgroundColor: canvasBgColor }}
+              className="relative flex flex-col overflow-hidden"
+            >
+              <div className="pointer-events-none absolute top-2.5 left-3 z-10 rounded bg-black/60 px-2 py-0.5 text-[0.78rem] font-medium text-slate-300 backdrop-blur-sm">
                 Original
               </div>
               <canvas
@@ -1247,16 +1264,19 @@ export const DualViewport: React.FC = () => {
             </div>
 
             {/* Right Viewport: Pixel Art Preview */}
-            <div className="relative flex flex-col overflow-hidden bg-[#111419]">
-              <div className="pointer-events-none absolute top-2.5 left-3 z-10 flex items-center gap-2 rounded bg-sky-950/80 px-2 py-0.5 text-[11px] font-medium text-sky-300 border border-sky-500/30 backdrop-blur-sm">
+            <div
+              style={{ backgroundColor: canvasBgColor }}
+              className="relative flex flex-col overflow-hidden"
+            >
+              <div className="pointer-events-none absolute top-2.5 left-3 z-10 flex items-center gap-2 rounded bg-sky-950/80 px-2 py-0.5 text-[0.78rem] font-medium text-sky-300 border border-sky-500/30 backdrop-blur-sm">
                 <span>Pixel Art</span>
                 {processed && (
-                  <span className="font-mono text-[10px] text-sky-200/80">
+                  <span className="font-mono text-[0.72rem] text-sky-200/80">
                     {processed.width}×{processed.height} · {processed.durationMs}ms
                   </span>
                 )}
                 {isProcessing && (
-                  <span className="text-[10px] text-amber-300">...</span>
+                  <span className="text-[0.72rem] text-amber-300">...</span>
                 )}
               </div>
               <canvas
@@ -1282,11 +1302,14 @@ export const DualViewport: React.FC = () => {
           </div>
         ) : (
           /* Split-View Curtain Mode */
-          <div className="relative flex flex-1 overflow-hidden bg-[#111419]">
-            <div className="pointer-events-none absolute top-2.5 left-3 z-10 rounded bg-black/60 px-2 py-0.5 text-[11px] font-medium text-slate-300 backdrop-blur-sm">
+          <div
+            style={{ backgroundColor: canvasBgColor }}
+            className="relative flex flex-1 overflow-hidden"
+          >
+            <div className="pointer-events-none absolute top-2.5 left-3 z-10 rounded bg-black/60 px-2 py-0.5 text-[0.78rem] font-medium text-slate-300 backdrop-blur-sm">
               Original
             </div>
-            <div className="pointer-events-none absolute top-2.5 right-3 z-10 rounded bg-sky-950/75 px-2 py-0.5 text-[11px] font-medium text-sky-300 border border-sky-500/30 backdrop-blur-sm">
+            <div className="pointer-events-none absolute top-2.5 right-3 z-10 rounded bg-sky-950/75 px-2 py-0.5 text-[0.78rem] font-medium text-sky-300 border border-sky-500/30 backdrop-blur-sm">
               Pixel Art (Preview)
             </div>
 
@@ -1331,7 +1354,7 @@ export const DualViewport: React.FC = () => {
               className="absolute top-0 bottom-0 z-20 -ml-1.5 w-3 cursor-ew-resize flex items-center justify-center group"
             >
               <div className="h-full w-0.5 bg-sky-400/80 group-hover:bg-sky-300 shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
-              <div className="absolute flex h-7 w-5 items-center justify-center rounded border border-sky-400 bg-[#181c24] text-[10px] text-sky-300 shadow">
+              <div className="absolute flex h-7 w-5 items-center justify-center rounded border border-sky-400 bg-[#181c24] text-[0.72rem] text-sky-300 shadow">
                 ↔
               </div>
             </div>

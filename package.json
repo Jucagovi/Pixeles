@@ -6,9 +6,14 @@
   "scripts": {
     "dev": "electron-vite dev -- --no-sandbox",
     "build": "electron-vite build",
+    "build:deb": "npm run build && electron-builder --linux deb",
+    "build:win": "npm run build && electron-builder --win nsis",
+    "build:all": "npm run build && electron-builder --linux deb --win nsis",
     "preview": "electron-vite preview -- --no-sandbox",
     "typecheck": "tsc --noEmit"
   },
+  "author": "Jucagovi <jc.gomez@edu.gva.es>",
+  "homepage": "https://github.com/Jucagovi/Pixeles",
   "dependencies": {
     "lucide-react": "^0.511.0",
     "pako": "^3.0.3",
@@ -26,6 +31,7 @@
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.5.0",
     "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
     "electron-vite": "^3.1.0",
     "tailwindcss": "^4.1.8",
     "typescript": "^5.8.3"

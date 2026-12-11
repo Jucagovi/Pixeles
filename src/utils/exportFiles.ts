@@ -1,5 +1,12 @@
 import type { PixelBuffer } from '@/pixel-engine/types';
+import { useSessionStore, type SessionSubdir } from '@/store/useSessionStore';
 import type { TouchupPixel } from '@/store/useStudioStore';
+
+function resolveDefaultPath(defaultName: string, subdir?: SessionSubdir): string {
+  if (!subdir) return defaultName;
+  const dir = useSessionStore.getState().getSubdirPath(subdir);
+  return dir ? `${dir}/${defaultName}` : defaultName;
+}
 
 export function mergeTouchupsIntoBuffer(
   base: { width: number; height: number; data: Uint8ClampedArray },
@@ -41,13 +48,14 @@ export async function pixelBufferToPngBytes(buffer: PixelBuffer): Promise<Uint8A
 export async function savePngBuffer(
   buffer: PixelBuffer,
   defaultName: string,
-  title = 'Exportar PNG'
+  title = 'Exportar PNG',
+  sessionSubdir?: SessionSubdir
 ): Promise<string | null> {
   const bytes = await pixelBufferToPngBytes(buffer);
   if (window.pixelForgeAPI) {
     return window.pixelForgeAPI.saveFileDialog({
       title,
-      defaultName,
+      defaultName: resolveDefaultPath(defaultName, sessionSubdir),
       filters: [{ name: 'Imagen PNG', extensions: ['png'] }],
       data: bytes
     });
@@ -68,12 +76,13 @@ export async function saveTextFile(
   defaultName: string,
   ext: string,
   filterName: string,
-  title = 'Guardar archivo'
+  title = 'Guardar archivo',
+  sessionSubdir?: SessionSubdir
 ): Promise<string | null> {
   if (window.pixelForgeAPI) {
     return window.pixelForgeAPI.saveFileDialog({
       title,
-      defaultName,
+      defaultName: resolveDefaultPath(defaultName, sessionSubdir),
       filters: [{ name: filterName, extensions: [ext] }],
       data: content
     });
@@ -94,12 +103,13 @@ export async function saveBinaryFile(
   defaultName: string,
   ext: string,
   filterName: string,
-  title = 'Exportar archivo'
+  title = 'Exportar archivo',
+  sessionSubdir?: SessionSubdir
 ): Promise<string | null> {
   if (window.pixelForgeAPI) {
     return window.pixelForgeAPI.saveFileDialog({
       title,
-      defaultName,
+      defaultName: resolveDefaultPath(defaultName, sessionSubdir),
       filters: [{ name: filterName, extensions: [ext] }],
       data: bytes
     });

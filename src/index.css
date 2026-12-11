@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    font-size: 18px;
+  }
+
   html,
   body,
   #root {
@@ -17,4 +21,86 @@
 .pixelated-canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+/* Light Theme Overrides (keeps canvas colors neutral and primary buttons crisp) */
+html.theme-light,
+html.theme-light body,
+html.theme-light #root {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.theme-light .bg-\[\#13161c\],
+html.theme-light .bg-\[\#13161c\]\/60,
+html.theme-light .bg-\[\#13161c\]\/70,
+html.theme-light .bg-\[\#13161c\]\/80 {
+  background-color: #f1f5f9 !important;
+}
+
+html.theme-light .bg-\[\#181c24\],
+html.theme-light .bg-\[\#181c24\]\/70 {
+  background-color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#14171f\],
+html.theme-light .bg-\[\#151921\] {
+  background-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-\[\#0d1015\] {
+  background-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-slate-800 {
+  background-color: #cbd5e1 !important;
+}
+
+html.theme-light .bg-slate-700 {
+  background-color: #cbd5e1 !important;
+}
+
+html.theme-light .border-slate-800,
+html.theme-light .border-slate-800\/90,
+html.theme-light .border-slate-800\/80,
+html.theme-light .border-slate-700,
+html.theme-light .border-slate-700\/80,
+html.theme-light .divide-slate-800 > :not(:first-child),
+html.theme-light .divide-slate-800\/80 > :not(:first-child) {
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-light .text-slate-100,
+html.theme-light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.theme-light .text-slate-300 {
+  color: #1e293b !important;
+}
+
+html.theme-light .text-slate-400,
+html.theme-light .text-slate-500 {
+  color: #475569 !important;
+}
+
+html.theme-light .text-sky-300,
+html.theme-light .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+html.theme-light .text-emerald-300,
+html.theme-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.theme-light .text-amber-200,
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html.theme-light .hover\:bg-slate-800:hover,
+html.theme-light .hover\:bg-slate-800\/90:hover {
+  background-color: #cbd5e1 !important;
 }

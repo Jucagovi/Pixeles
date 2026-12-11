@@ -183,7 +183,8 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
       `${baseName}.aseprite`,
       'aseprite',
       'Archivo Aseprite',
-      'Exportar animación .aseprite'
+      'Exportar animación .aseprite',
+      '05_animaciones'
     );
     if (saved) {
       setLastSavedAsepritePath(saved);
@@ -206,7 +207,8 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
       `${baseName}_anim.json`,
       'json',
       'Metadatos JSON',
-      'Exportar metadatos de animación'
+      'Exportar metadatos de animación',
+      '05_animaciones'
     );
     if (saved) setStatusMsg(`JSON guardado: ${saved}`);
   };
@@ -220,7 +222,8 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
     const saved = await savePngBuffer(
       sheet,
       `${baseName}_sheet.png`,
-      'Exportar Sprite Sheet PNG'
+      'Exportar Sprite Sheet PNG',
+      '05_animaciones'
     );
     if (saved) setStatusMsg(`Sprite sheet guardado: ${saved}`);
   };
@@ -277,12 +280,12 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
           {/* Left: Slice & Alignment Settings */}
           <aside className="w-72 shrink-0 space-y-4 overflow-y-auto border-r border-slate-800 bg-[#14171f] p-4 text-xs">
             <div className="space-y-2">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                 Rejilla de Tira (Filas × Columnas)
               </span>
               <div className="grid grid-cols-2 gap-2">
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Filas</span>
+                  <span className="text-[0.72rem] text-slate-400">Filas</span>
                   <input
                     type="number"
                     min={1}
@@ -295,7 +298,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                   />
                 </label>
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Columnas</span>
+                  <span className="text-[0.72rem] text-slate-400">Columnas</span>
                   <input
                     type="number"
                     min={1}
@@ -313,7 +316,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
               </div>
 
               <label className="block space-y-0.5">
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[0.72rem] text-slate-400">
                   Límite de frames (0 = todos)
                 </span>
                 <input
@@ -329,7 +332,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
 
               <div className="grid grid-cols-2 gap-2">
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Margen X</span>
+                  <span className="text-[0.72rem] text-slate-400">Margen X</span>
                   <input
                     type="number"
                     min={0}
@@ -341,7 +344,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                   />
                 </label>
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Margen Y</span>
+                  <span className="text-[0.72rem] text-slate-400">Margen Y</span>
                   <input
                     type="number"
                     min={0}
@@ -353,7 +356,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                   />
                 </label>
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Espaciado X</span>
+                  <span className="text-[0.72rem] text-slate-400">Espaciado X</span>
                   <input
                     type="number"
                     min={0}
@@ -368,7 +371,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                   />
                 </label>
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Espaciado Y</span>
+                  <span className="text-[0.72rem] text-slate-400">Espaciado Y</span>
                   <input
                     type="number"
                     min={0}
@@ -386,7 +389,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
             </div>
 
             <div className="space-y-2 border-t border-slate-800 pt-3">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                 Alineación y Pivote
               </span>
               <select
@@ -394,7 +397,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                 onChange={(e) =>
                   setParams((p) => ({ ...p, alignment: e.target.value as AnimationAlignment }))
                 }
-                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1.5 text-[11px] text-slate-200"
+                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1.5 text-[0.78rem] text-slate-200"
               >
                 <option value="bottom-center">Suelo (Bottom-Center / Centro de masa)</option>
                 <option value="center">Centro geométrico</option>
@@ -403,7 +406,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
 
               {params.alignment === 'bottom-center' && (
                 <label className="block space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Margen inferior (px)</span>
+                  <span className="text-[0.72rem] text-slate-400">Margen inferior (px)</span>
                   <input
                     type="number"
                     min={0}
@@ -434,7 +437,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
             </div>
 
             {/* Info Box */}
-            <div className="rounded-md border border-slate-800 bg-[#181c24] p-3 space-y-1 text-[11px]">
+            <div className="rounded-md border border-slate-800 bg-[#181c24] p-3 space-y-1 text-[0.78rem]">
               <div className="flex justify-between text-slate-400">
                 <span>Tamaño de frame:</span>
                 <span className="font-mono text-sky-300">
@@ -481,7 +484,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                 )}
               </div>
 
-              <div className="mt-3 text-[11px] font-mono text-slate-400">
+              <div className="mt-3 text-[0.78rem] font-mono text-slate-400">
                 Frame {frameCount === 0 ? 0 : currentFrame + 1} / {frameCount}
               </div>
             </div>
@@ -523,7 +526,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
               </div>
 
               <label className="flex items-center gap-2">
-                <span className="text-[11px] text-slate-400">FPS:</span>
+                <span className="text-[0.78rem] text-slate-400">FPS:</span>
                 <input
                   type="range"
                   min={1}
@@ -536,11 +539,11 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
               </label>
 
               <label className="flex items-center gap-2">
-                <span className="text-[11px] text-slate-400">Zoom:</span>
+                <span className="text-[0.78rem] text-slate-400">Zoom:</span>
                 <select
                   value={previewScale}
                   onChange={(e) => setPreviewScale(Number(e.target.value))}
-                  className="rounded border border-slate-700 bg-[#181c24] px-2 py-1 font-mono text-[11px] text-slate-200"
+                  className="rounded border border-slate-700 bg-[#181c24] px-2 py-1 font-mono text-[0.78rem] text-slate-200"
                 >
                   {[1, 2, 3, 4, 6, 8].map((s) => (
                     <option key={s} value={s}>
@@ -551,7 +554,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
               </label>
 
               <div className="flex items-center gap-3">
-                <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300">
+                <label className="flex items-center gap-1.5 cursor-pointer text-[0.78rem] text-slate-300">
                   <input
                     type="checkbox"
                     checked={onionSkin}
@@ -560,7 +563,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                   />
                   Onion Skin
                 </label>
-                <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300">
+                <label className="flex items-center gap-1.5 cursor-pointer text-[0.78rem] text-slate-300">
                   <input
                     type="checkbox"
                     checked={showGuides}
@@ -603,7 +606,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
               className="absolute top-0 bottom-0 left-0 z-20 w-1.5 -ml-0.5 cursor-ew-resize hover:bg-sky-500/40 transition-colors"
             />
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+              <span className="text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                 Etiquetas (Tags)
               </span>
               <button
@@ -619,7 +622,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                     }
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#181c24] px-2 py-0.5 text-[11px] text-sky-300 hover:bg-slate-800 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#181c24] px-2 py-0.5 text-[0.78rem] text-sky-300 hover:bg-slate-800 cursor-pointer"
               >
                 <Plus className="h-3 w-3" />
                 Añadir
@@ -642,7 +645,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                           prev.map((item, i) => (i === idx ? { ...item, name: val } : item))
                         );
                       }}
-                      className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[11px] text-slate-200"
+                      className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[0.78rem] text-slate-200"
                     />
                     <button
                       type="button"
@@ -655,7 +658,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
 
                   <div className="grid grid-cols-3 gap-1.5">
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Inicio</span>
+                      <span className="text-[0.72rem] text-slate-400">Inicio</span>
                       <input
                         type="number"
                         min={0}
@@ -667,11 +670,11 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                             prev.map((item, i) => (i === idx ? { ...item, from: val } : item))
                           );
                         }}
-                        className="w-full rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 font-mono text-[11px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 font-mono text-[0.78rem] text-slate-200"
                       />
                     </label>
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Fin</span>
+                      <span className="text-[0.72rem] text-slate-400">Fin</span>
                       <input
                         type="number"
                         min={0}
@@ -683,11 +686,11 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                             prev.map((item, i) => (i === idx ? { ...item, to: val } : item))
                           );
                         }}
-                        className="w-full rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 font-mono text-[11px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 font-mono text-[0.78rem] text-slate-200"
                       />
                     </label>
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Loop</span>
+                      <span className="text-[0.72rem] text-slate-400">Loop</span>
                       <select
                         value={tag.direction}
                         onChange={(e) => {
@@ -696,7 +699,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
                             prev.map((item, i) => (i === idx ? { ...item, direction: val } : item))
                           );
                         }}
-                        className="w-full rounded border border-slate-700 bg-[#14171f] px-1 py-0.5 text-[10px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#14171f] px-1 py-0.5 text-[0.72rem] text-slate-200"
                       >
                         <option value="forward">Fwd</option>
                         <option value="reverse">Rev</option>
@@ -710,19 +713,19 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
 
             <div className="border-t border-slate-800 pt-3 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <span className="text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                   Ejecutable Aseprite
                 </span>
                 <button
                   type="button"
                   onClick={handleSelectAsepriteExe}
-                  className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[0.78rem] text-sky-400 hover:text-sky-300 cursor-pointer"
                 >
                   <Settings className="h-3 w-3" />
                   Configurar
                 </button>
               </div>
-              <p className="truncate text-[10px] text-slate-500" title={asepritePath || 'Detección automática (PATH)'}>
+              <p className="truncate text-[0.72rem] text-slate-500" title={asepritePath || 'Detección automática (PATH)'}>
                 {asepritePath || 'Detección automática (PATH / sistema)'}
               </p>
             </div>
@@ -731,7 +734,7 @@ export const AnimationModal: React.FC<AnimationModalProps> = ({ isOpen, onClose 
 
         {/* Footer */}
         <footer className="flex h-14 shrink-0 items-center justify-between border-t border-slate-800 bg-[#14171f] px-5 text-xs">
-          <span className="truncate max-w-md text-[11px] text-emerald-400">{statusMsg ?? ''}</span>
+          <span className="truncate max-w-md text-[0.78rem] text-emerald-400">{statusMsg ?? ''}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"

@@ -320,7 +320,8 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
     const saved = await savePngBuffer(
       result.packedBuffer,
       `${baseName}_tileset.png`,
-      'Exportar Tileset PNG'
+      'Exportar Tileset PNG',
+      '03_tilesets'
     );
     if (saved) setExportStatus(`PNG guardado: ${saved}`);
   };
@@ -332,7 +333,8 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
       `${baseName}_tileset.json`,
       'json',
       'Metadatos JSON',
-      'Exportar Metadatos Tileset'
+      'Exportar Metadatos Tileset',
+      '03_tilesets'
     );
     if (saved) setExportStatus(`JSON guardado: ${saved}`);
   };
@@ -351,7 +353,8 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
       `${baseName}_tileset.aseprite`,
       'aseprite',
       'Archivo Aseprite',
-      'Exportar Tileset .aseprite'
+      'Exportar Tileset .aseprite',
+      '03_tilesets'
     );
     if (saved) setExportStatus(`.aseprite guardado: ${saved}`);
   };
@@ -486,14 +489,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
           <aside className="w-68 shrink-0 space-y-4 overflow-y-auto border-r border-slate-800 bg-[#14171f] p-4 text-xs">
             {/* Mode Switch: Auto Grid vs Manual Selection */}
             <div className="space-y-1.5">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                 Modo de extracción
               </span>
               <div className="grid grid-cols-2 gap-1 rounded border border-slate-800 bg-[#181c24] p-0.5">
                 <button
                   type="button"
                   onClick={() => setSliceMode('auto')}
-                  className={`rounded py-1.5 text-[11px] font-medium cursor-pointer transition ${
+                  className={`rounded py-1.5 text-[0.78rem] font-medium cursor-pointer transition ${
                     sliceMode === 'auto'
                       ? 'bg-sky-600 text-white'
                       : 'text-slate-400 hover:text-slate-200'
@@ -504,7 +507,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                 <button
                   type="button"
                   onClick={() => setSliceMode('manual')}
-                  className={`rounded py-1.5 text-[11px] font-medium cursor-pointer transition ${
+                  className={`rounded py-1.5 text-[0.78rem] font-medium cursor-pointer transition ${
                     sliceMode === 'manual'
                       ? 'bg-sky-600 text-white'
                       : 'text-slate-400 hover:text-slate-200'
@@ -517,14 +520,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
             {sliceMode === 'manual' && (
               <div className="space-y-2.5 rounded-md border border-sky-500/30 bg-sky-950/20 p-2.5">
-                <span className="block text-[11px] font-semibold text-sky-300">
+                <span className="block text-[0.78rem] font-semibold text-sky-300">
                   Captura Manual
                 </span>
                 <div className="grid grid-cols-2 gap-1">
                   <button
                     type="button"
                     onClick={() => setManualTool('fixed')}
-                    className={`rounded border py-1 text-[10px] cursor-pointer ${
+                    className={`rounded border py-1 text-[0.72rem] cursor-pointer ${
                       manualTool === 'fixed'
                         ? 'border-sky-400 bg-sky-500/20 text-sky-200'
                         : 'border-slate-700 bg-[#181c24] text-slate-400'
@@ -535,7 +538,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   <button
                     type="button"
                     onClick={() => setManualTool('free')}
-                    className={`rounded border py-1 text-[10px] cursor-pointer ${
+                    className={`rounded border py-1 text-[0.72rem] cursor-pointer ${
                       manualTool === 'free'
                         ? 'border-sky-400 bg-sky-500/20 text-sky-200'
                         : 'border-slate-700 bg-[#181c24] text-slate-400'
@@ -546,11 +549,11 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                 </div>
 
                 <label className="flex items-center justify-between">
-                  <span className="text-[10px] text-slate-300">Ajuste (Snap)</span>
+                  <span className="text-[0.72rem] text-slate-300">Ajuste (Snap)</span>
                   <select
                     value={manualSnap}
                     onChange={(e) => setManualSnap(Number(e.target.value))}
-                    className="rounded border border-slate-700 bg-[#181c24] px-2 py-0.5 font-mono text-[10px] text-slate-200"
+                    className="rounded border border-slate-700 bg-[#181c24] px-2 py-0.5 font-mono text-[0.72rem] text-slate-200"
                   >
                     {[1, 4, 8, 16].map((s) => (
                       <option key={s} value={s}>
@@ -564,7 +567,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   type="button"
                   disabled={manualCaptures.length === 0}
                   onClick={() => setManualCaptures([])}
-                  className="flex w-full items-center justify-center gap-1 rounded border border-rose-500/40 bg-rose-500/10 py-1 text-[10px] text-rose-300 hover:bg-rose-500/20 disabled:opacity-40 cursor-pointer"
+                  className="flex w-full items-center justify-center gap-1 rounded border border-rose-500/40 bg-rose-500/10 py-1 text-[0.72rem] text-rose-300 hover:bg-rose-500/20 disabled:opacity-40 cursor-pointer"
                 >
                   <Trash2 className="h-3 w-3" />
                   Vaciar capturas ({manualCaptures.length})
@@ -572,7 +575,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
                 {pendingRect ? (
                   <div className="space-y-1.5 border-t border-sky-500/30 pt-2">
-                    <div className="flex justify-between font-mono text-[10px] text-amber-300">
+                    <div className="flex justify-between font-mono text-[0.72rem] text-amber-300">
                       <span>Flotante: {pendingRect.x},{pendingRect.y}</span>
                       <span>{pendingRect.width}×{pendingRect.height}</span>
                     </div>
@@ -580,7 +583,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                       <button
                         type="button"
                         onClick={confirmPendingCapture}
-                        className="flex items-center justify-center gap-1 rounded bg-emerald-600 py-1 text-[10px] font-medium text-white hover:bg-emerald-500 cursor-pointer"
+                        className="flex items-center justify-center gap-1 rounded bg-emerald-600 py-1 text-[0.72rem] font-medium text-white hover:bg-emerald-500 cursor-pointer"
                       >
                         <Check className="h-3 w-3" />
                         Confirmar (Enter)
@@ -588,14 +591,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                       <button
                         type="button"
                         onClick={() => setPendingRect(null)}
-                        className="rounded border border-slate-700 bg-[#181c24] py-1 text-[10px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                        className="rounded border border-slate-700 bg-[#181c24] py-1 text-[0.72rem] text-slate-300 hover:bg-slate-800 cursor-pointer"
                       >
                         Cancelar (Esc)
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[0.72rem] text-slate-400">
                     Haz clic o arrastra para crear la selección, ajústala con sus 8 vértices y pulsa <kbd className="rounded bg-slate-800 px-1 text-slate-200">Enter</kbd>.
                   </p>
                 )}
@@ -603,7 +606,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
             )}
 
             <div className="space-y-2">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                 Tamaño de celda (px)
               </span>
               <div className="grid grid-cols-3 gap-1.5">
@@ -624,7 +627,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Ancho</span>
+                  <span className="text-[0.72rem] text-slate-400">Ancho</span>
                   <input
                     type="number"
                     min={4}
@@ -635,7 +638,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   />
                 </label>
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Alto</span>
+                  <span className="text-[0.72rem] text-slate-400">Alto</span>
                   <input
                     type="number"
                     min={4}
@@ -652,7 +655,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
               <>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Margen X</span>
+                    <span className="text-[0.72rem] text-slate-400">Margen X</span>
                     <input
                       type="number"
                       min={0}
@@ -662,7 +665,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     />
                   </label>
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Margen Y</span>
+                    <span className="text-[0.72rem] text-slate-400">Margen Y</span>
                     <input
                       type="number"
                       min={0}
@@ -672,7 +675,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     />
                   </label>
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Espaciado X</span>
+                    <span className="text-[0.72rem] text-slate-400">Espaciado X</span>
                     <input
                       type="number"
                       min={0}
@@ -682,7 +685,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     />
                   </label>
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Espaciado Y</span>
+                    <span className="text-[0.72rem] text-slate-400">Espaciado Y</span>
                     <input
                       type="number"
                       min={0}
@@ -719,7 +722,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
             <div className="space-y-2 border-t border-slate-800 pt-3">
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Columnas salida</span>
+                  <span className="text-[0.72rem] text-slate-400">Columnas salida</span>
                   <input
                     type="number"
                     min={1}
@@ -730,7 +733,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   />
                 </label>
                 <label className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400">Padding salida</span>
+                  <span className="text-[0.72rem] text-slate-400">Padding salida</span>
                   <input
                     type="number"
                     min={0}
@@ -744,7 +747,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
             </div>
 
             {/* Stats */}
-            <div className="rounded-md border border-slate-800 bg-[#181c24] p-3 space-y-1.5 text-[11px]">
+            <div className="rounded-md border border-slate-800 bg-[#181c24] p-3 space-y-1.5 text-[0.78rem]">
               <div className="flex justify-between text-slate-400">
                 <span>Celdas escaneadas:</span>
                 <span className="font-mono text-slate-200">{result.totalCellsScanned}</span>
@@ -761,7 +764,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                 <span>Tiles únicos:</span>
                 <span className="font-mono">{result.tiles.length}</span>
               </div>
-              <div className="flex justify-between text-[10px] text-slate-400">
+              <div className="flex justify-between text-[0.72rem] text-slate-400">
                 <span>Hoja final:</span>
                 <span className="font-mono">
                   {result.packedBuffer.width}×{result.packedBuffer.height} px
@@ -773,14 +776,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
           {/* Center: Packed Sheet & Tile Picker */}
           <div className="flex flex-1 flex-col overflow-hidden bg-[#111419] p-4 space-y-3 min-w-0">
             <div className="flex flex-1 flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0d1015]">
-              <div className="flex items-center justify-between border-b border-slate-800/80 px-3 py-2 text-[11px]">
+              <div className="flex items-center justify-between border-b border-slate-800/80 px-3 py-2 text-[0.78rem]">
                 <span className="font-medium text-slate-400">
                   {sliceMode === 'manual' && mergedSource
                     ? `Selección manual (${mergedSource.width}×${mergedSource.height} px)`
                     : `Hoja empaquetada (${result.columns}×${result.rows} celdas)`}
                 </span>
                 <div className="flex items-center gap-1">
-                  <span className="font-mono text-[10px] text-slate-300 mr-1">
+                  <span className="font-mono text-[0.72rem] text-slate-300 mr-1">
                     {Math.round(sheetZoom * 100)}%
                   </span>
                   {[1, 2, 3, 4].map((z) => (
@@ -788,7 +791,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                       key={z}
                       type="button"
                       onClick={() => setSheetZoom(z)}
-                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] cursor-pointer ${
+                      className={`rounded px-1.5 py-0.5 font-mono text-[0.72rem] cursor-pointer ${
                         Math.abs(sheetZoom - z) < 0.05
                           ? 'bg-sky-600 text-white'
                           : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -803,7 +806,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                       setSheetZoom(2);
                       setSheetPan({ x: 16, y: 16 });
                     }}
-                    className="ml-1 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-white cursor-pointer"
+                    className="ml-1 rounded bg-slate-800 px-1.5 py-0.5 text-[0.72rem] text-slate-300 hover:text-white cursor-pointer"
                     title="Centrar vista"
                   >
                     Centrar
@@ -986,7 +989,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                               : 'border-sky-400/80 bg-sky-400/10'
                           }`}
                         >
-                          <span className="bg-black/75 px-1 font-mono text-[9px] text-sky-200">
+                          <span className="bg-black/75 px-1 font-mono text-[0.65rem] text-sky-200">
                             #{idx}
                           </span>
                         </div>
@@ -1015,7 +1018,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                           }}
                           className="absolute z-10 cursor-move border-2 border-amber-400 bg-amber-400/15 shadow-[0_0_0_1px_rgba(0,0,0,0.6)]"
                         >
-                          <span className="pointer-events-none absolute -top-5 left-0 whitespace-nowrap rounded bg-amber-500 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-black shadow">
+                          <span className="pointer-events-none absolute -top-5 left-0 whitespace-nowrap rounded bg-amber-500 px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-black shadow">
                             {pendingRect.x},{pendingRect.y} · {pendingRect.width}×{pendingRect.height} (Enter)
                           </span>
 
@@ -1064,7 +1067,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                           }}
                           className="pointer-events-none absolute border border-dashed border-amber-300/80 bg-amber-300/5"
                         >
-                          <span className="absolute -top-4 left-0 rounded bg-slate-900/90 px-1 font-mono text-[9px] text-amber-200">
+                          <span className="absolute -top-4 left-0 rounded bg-slate-900/90 px-1 font-mono text-[0.65rem] text-amber-200">
                             {hoverPos.x},{hoverPos.y}
                           </span>
                         </div>
@@ -1080,7 +1083,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                           }}
                           className="pointer-events-none absolute border-2 border-amber-400 bg-amber-400/15"
                         >
-                          <span className="absolute -top-4 left-0 rounded bg-amber-500 px-1 font-mono text-[9px] font-semibold text-black">
+                          <span className="absolute -top-4 left-0 rounded bg-amber-500 px-1 font-mono text-[0.65rem] font-semibold text-black">
                             {freeDragRect.width}×{freeDragRect.height}
                           </span>
                         </div>
@@ -1101,7 +1104,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
             {/* Individual Unique Tiles Selector */}
             <div className="h-44 shrink-0 overflow-y-auto rounded-lg border border-slate-800 bg-[#14171f] p-3">
-              <div className="mb-2 text-[11px] font-medium text-slate-400">
+              <div className="mb-2 text-[0.78rem] font-medium text-slate-400">
                 Tiles únicos (clic para seleccionar y probar encaje o animación)
               </div>
               <div className="flex flex-wrap gap-2">
@@ -1129,12 +1132,12 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                         onClick={() =>
                           setManualCaptures((prev) => prev.filter((_, idx) => idx !== tile.id))
                         }
-                        className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] text-white hover:bg-rose-500 cursor-pointer"
+                        className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[0.72rem] text-white hover:bg-rose-500 cursor-pointer"
                       >
                         ×
                       </button>
                     )}
-                    <span className="pointer-events-none absolute right-0.5 bottom-0.5 rounded bg-black/75 px-1 font-mono text-[9px] text-slate-200">
+                    <span className="pointer-events-none absolute right-0.5 bottom-0.5 rounded bg-black/75 px-1 font-mono text-[0.65rem] text-slate-200">
                       #{tile.id}
                     </span>
                   </div>
@@ -1175,11 +1178,11 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
             />
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                <span className="flex items-center gap-1.5 text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                   <Grid className="h-3.5 w-3.5 text-emerald-400" />
                   <span>{previewMode === '3x3' ? 'Encaje 3×3' : 'Mapa 8×8'}</span>
                 </span>
-                <div className="inline-flex rounded border border-slate-700 bg-[#181c24] p-0.5 text-[10px]">
+                <div className="inline-flex rounded border border-slate-700 bg-[#181c24] p-0.5 text-[0.72rem]">
                   <button
                     type="button"
                     onClick={() => setPreviewMode('3x3')}
@@ -1203,7 +1206,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
               {previewMode === '3x3' ? (
                 <>
-                  <p className="mb-3 text-[11px] text-slate-400">
+                  <p className="mb-3 text-[0.78rem] text-slate-400">
                     Haz clic en cualquier celda para colocar el tile activo (<span className="font-mono text-sky-300">#{selectedTileId}</span>).
                   </p>
 
@@ -1244,14 +1247,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   <button
                     type="button"
                     onClick={() => setPreviewGrid(Array(9).fill(selectedTileId))}
-                    className="mt-3 w-full rounded border border-slate-700 bg-[#181c24] py-1.5 text-[11px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    className="mt-3 w-full rounded border border-slate-700 bg-[#181c24] py-1.5 text-[0.78rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
                   >
                     Rellenar 3×3 con tile #{selectedTileId}
                   </button>
                 </>
               ) : (
                 <>
-                  <p className="mb-2 text-[10px] text-slate-400">
+                  <p className="mb-2 text-[0.72rem] text-slate-400">
                     Clic izq: pintar <span className="font-mono text-sky-300">#{selectedTileId}</span> · Clic der: borrar celda.
                   </p>
                   <div className="flex justify-center">
@@ -1299,14 +1302,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     <button
                       type="button"
                       onClick={() => setTestMap(Array(64).fill(null))}
-                      className="rounded border border-slate-700 bg-[#181c24] py-1 text-[10px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                      className="rounded border border-slate-700 bg-[#181c24] py-1 text-[0.72rem] text-slate-300 hover:bg-slate-800 cursor-pointer"
                     >
                       Limpiar mapa
                     </button>
                     <button
                       type="button"
                       onClick={handleExportTestMapPng}
-                      className="rounded bg-emerald-600/80 py-1 text-[10px] font-medium text-white hover:bg-emerald-500 cursor-pointer"
+                      className="rounded bg-emerald-600/80 py-1 text-[0.72rem] font-medium text-white hover:bg-emerald-500 cursor-pointer"
                     >
                       Exportar mapa PNG
                     </button>
@@ -1318,7 +1321,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
             {/* Tile Animation Suggester */}
             <div className="border-t border-slate-800 pt-3 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                <span className="flex items-center gap-1.5 text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                   <Sparkles className="h-3.5 w-3.5 text-amber-400" />
                   Animar Tile #{selectedTileId}
                 </span>
@@ -1326,7 +1329,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   <button
                     type="button"
                     onClick={() => setAnimEnabled(false)}
-                    className="text-[10px] text-slate-400 hover:text-white cursor-pointer"
+                    className="text-[0.72rem] text-slate-400 hover:text-white cursor-pointer"
                   >
                     Detener
                   </button>
@@ -1337,14 +1340,14 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                 type="button"
                 disabled={!selectedTile}
                 onClick={handleSuggestAnimation}
-                className="flex w-full items-center justify-center gap-1.5 rounded border border-amber-500/40 bg-amber-500/10 py-1.5 text-[11px] font-medium text-amber-200 hover:bg-amber-500/20 disabled:opacity-40 cursor-pointer"
+                className="flex w-full items-center justify-center gap-1.5 rounded border border-amber-500/40 bg-amber-500/10 py-1.5 text-[0.78rem] font-medium text-amber-200 hover:bg-amber-500/20 disabled:opacity-40 cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Sugerir animación automática
               </button>
 
               {animSuggestion && animEnabled && (
-                <p className="rounded bg-[#181c24] px-2.5 py-1.5 text-[10px] text-slate-300 border border-slate-800">
+                <p className="rounded bg-[#181c24] px-2.5 py-1.5 text-[0.72rem] text-slate-300 border border-slate-800">
                   <strong className="text-amber-300">{animSuggestion.label}:</strong>{' '}
                   {animSuggestion.reason}
                 </p>
@@ -1353,11 +1356,11 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
               {animEnabled && (
                 <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-2.5">
                   <label className="block space-y-1">
-                    <span className="text-[10px] text-slate-400">Efecto</span>
+                    <span className="text-[0.72rem] text-slate-400">Efecto</span>
                     <select
                       value={animKind}
                       onChange={(e) => setAnimKind(e.target.value as TileAnimKind)}
-                      className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[11px] text-slate-200"
+                      className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[0.78rem] text-slate-200"
                     >
                       <option value="water">Agua / Oleaje suave</option>
                       <option value="waterfall">Cascada / Flujo vertical</option>
@@ -1376,11 +1379,11 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
                   <div className="grid grid-cols-2 gap-2">
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Frames</span>
+                      <span className="text-[0.72rem] text-slate-400">Frames</span>
                       <select
                         value={animFrameCount}
                         onChange={(e) => setAnimFrameCount(Number(e.target.value))}
-                        className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 font-mono text-[11px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 font-mono text-[0.78rem] text-slate-200"
                       >
                         {[4, 6, 8, 12, 16].map((n) => (
                           <option key={n} value={n}>
@@ -1390,13 +1393,13 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                       </select>
                     </label>
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Dirección</span>
+                      <span className="text-[0.72rem] text-slate-400">Dirección</span>
                       <select
                         value={animDirection}
                         onChange={(e) =>
                           setAnimDirection(e.target.value as 'normal' | 'reverse')
                         }
-                        className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[11px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[0.78rem] text-slate-200"
                       >
                         <option value="normal">Normal</option>
                         <option value="reverse">Invertida</option>
@@ -1405,7 +1408,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                   </div>
 
                   <label className="block space-y-0.5">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-[0.72rem] text-slate-400">
                       <span>Amplitud (píxeles afectados)</span>
                       <span className="font-mono text-slate-200">{animAmplitude} px</span>
                     </div>
@@ -1421,7 +1424,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
                   <div className="space-y-2">
                     <div className="space-y-0.5">
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-[0.72rem] text-slate-400">
                         <span>Inicio Y (%)</span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -1445,13 +1448,13 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                               Math.max(0, Math.min(99, Number(e.target.value) || 0))
                             )
                           }
-                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[11px] text-slate-200"
+                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[0.78rem] text-slate-200"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-0.5">
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-[0.72rem] text-slate-400">
                         <span>Fin Y (%)</span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -1475,7 +1478,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                               Math.max(1, Math.min(100, Number(e.target.value) || 1))
                             )
                           }
-                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[11px] text-slate-200"
+                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[0.78rem] text-slate-200"
                         />
                       </div>
                     </div>
@@ -1483,7 +1486,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
                   <div className="grid grid-cols-2 gap-2">
                     <label className="space-y-0.5">
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-[0.72rem] text-slate-400">
                         <span>Destellos</span>
                         <span className="font-mono text-slate-200">{animShimmer}%</span>
                       </div>
@@ -1498,7 +1501,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                       />
                     </label>
                     <label className="space-y-0.5">
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-[0.72rem] text-slate-400">
                         <span>Velocidad</span>
                         <span className="font-mono text-slate-200">{animFps} FPS</span>
                       </div>
@@ -1517,12 +1520,12 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     <button
                       type="button"
                       onClick={() => setAnimPlaying((p) => !p)}
-                      className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#14171f] px-2.5 py-1 text-[11px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#14171f] px-2.5 py-1 text-[0.78rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
                     >
                       {animPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                       {animPlaying ? 'Pausa' : 'Play'}
                     </button>
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[0.72rem] text-slate-400">
                       F {animFrameIdx + 1}/{animFrames.length}
                     </span>
                   </div>
@@ -1531,7 +1534,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     <button
                       type="button"
                       onClick={handleExportTileAnimPng}
-                      className="inline-flex items-center justify-center gap-1 rounded border border-slate-700 bg-[#14171f] py-1 text-[10px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 rounded border border-slate-700 bg-[#14171f] py-1 text-[0.72rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
                     >
                       <Download className="h-3 w-3" />
                       Tira PNG
@@ -1539,7 +1542,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
                     <button
                       type="button"
                       onClick={handleExportTileAnimAseprite}
-                      className="inline-flex items-center justify-center gap-1 rounded bg-amber-600/80 py-1 text-[10px] font-medium text-white hover:bg-amber-500 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 rounded bg-amber-600/80 py-1 text-[0.72rem] font-medium text-white hover:bg-amber-500 cursor-pointer"
                     >
                       <Layers className="h-3 w-3" />
                       .aseprite
@@ -1553,7 +1556,7 @@ export const TilesetModal: React.FC<TilesetModalProps> = ({ isOpen, onClose }) =
 
         {/* Footer */}
         <footer className="flex h-14 shrink-0 items-center justify-between border-t border-slate-800 bg-[#14171f] px-5 text-xs">
-          <span className="truncate max-w-md text-[11px] text-emerald-400">{exportStatus ?? ''}</span>
+          <span className="truncate max-w-md text-[0.78rem] text-emerald-400">{exportStatus ?? ''}</span>
           <div className="flex items-center gap-2.5">
             <button
               type="button"

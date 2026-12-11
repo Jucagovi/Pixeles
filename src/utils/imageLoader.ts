@@ -1,3 +1,4 @@
+import { useSessionStore } from '@/store/useSessionStore';
 import type { LoadedImage } from '@/types/studio';
 import type { OpenedImagePayload } from '../../electron/preload';
 
@@ -55,11 +56,12 @@ export async function loadImageFromFile(file: File): Promise<LoadedImage> {
   }
 }
 
-export async function openImageViaDialog(): Promise<LoadedImage | null> {
+export async function openImageViaDialog(defaultPath?: string): Promise<LoadedImage | null> {
   if (!window.pixelForgeAPI) {
     return null;
   }
-  const payload = await window.pixelForgeAPI.openImageDialog();
+  const targetDir = defaultPath ?? useSessionStore.getState().getSubdirPath('01_originales');
+  const payload = await window.pixelForgeAPI.openImageDialog(targetDir);
   if (!payload) return null;
   return loadImageFromPayload(payload);
 }

@@ -92,7 +92,7 @@ const DEFAULT_EFFECTS: EffectsParams = {
 export const DEFAULT_PIPELINE: PipelineParams = {
   enabled: true,
   preprocess: { ...DEFAULT_PREPROCESS },
-  pixelSize: 4,
+  pixelSize: 1,
   sampleOffsetX: 0,
   sampleOffsetY: 0,
   alphaCutoffEnabled: true,
@@ -106,7 +106,7 @@ export const DEFAULT_PIPELINE: PipelineParams = {
   colorSpace: 'oklab',
   quantizeAlgorithm: 'median-cut',
   maxColors: 16,
-  preserveOriginalPalette: false,
+  preserveOriginalPalette: true,
   lockedPalette: null,
   swapPalette: null,
   ditherMethod: 'none',

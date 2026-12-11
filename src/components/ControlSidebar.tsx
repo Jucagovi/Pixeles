@@ -79,7 +79,7 @@ const Section: React.FC<{
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
+          className="flex items-center gap-1.5 text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
         >
           {open ? <ChevronDown className="h-3.5 w-3.5 text-slate-500" /> : <ChevronRight className="h-3.5 w-3.5 text-slate-500" />}
           {icon}
@@ -228,7 +228,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
           <span>Inspector</span>
         </div>
         <label className="inline-flex items-center gap-1.5 cursor-pointer">
-          <span className="text-[11px] text-slate-400">Motor</span>
+          <span className="text-[0.78rem] text-slate-400">Motor</span>
           <input
             type="checkbox"
             checked={pipeline.enabled}
@@ -240,7 +240,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
       {/* Snapshots Bar */}
       <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#14171f] px-4 py-2">
-        <span className="flex items-center gap-1 text-[11px] text-slate-400">
+        <span className="flex items-center gap-1 text-[0.78rem] text-slate-400">
           <Bookmark className="h-3 w-3 text-sky-400" />
           Variantes:
         </span>
@@ -254,7 +254,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   disabled={!exists}
                   onClick={() => applySnapshot(slot)}
                   title={exists ? `Cargar Variante ${slot + 1}` : 'Vacío'}
-                  className="px-2 py-0.5 font-mono text-[11px] text-slate-200 hover:bg-slate-700 disabled:opacity-35 cursor-pointer"
+                  className="px-2 py-0.5 font-mono text-[0.78rem] text-slate-200 hover:bg-slate-700 disabled:opacity-35 cursor-pointer"
                 >
                   V{slot + 1}
                 </button>
@@ -263,7 +263,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   disabled={!image}
                   onClick={() => saveSnapshot(slot)}
                   title={`Guardar estado actual en V${slot + 1}`}
-                  className="border-l border-slate-700/80 px-1.5 py-0.5 text-[10px] text-sky-400 hover:bg-sky-500/20 disabled:opacity-35 cursor-pointer"
+                  className="border-l border-slate-700/80 px-1.5 py-0.5 text-[0.72rem] text-sky-400 hover:bg-sky-500/20 disabled:opacity-35 cursor-pointer"
                 >
                   +
                 </button>
@@ -283,7 +283,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             <button
               type="button"
               onClick={resetPreprocess}
-              className="text-[11px] text-slate-400 hover:text-slate-200 cursor-pointer"
+              className="text-[0.78rem] text-slate-400 hover:text-slate-200 cursor-pointer"
               title="Restablecer ajustes de color"
             >
               Reset
@@ -292,7 +292,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
         >
           <div className="space-y-2 rounded-md border border-slate-800 bg-[#13161c] p-2.5">
             <label className="block space-y-0.5 pb-1 border-b border-slate-800/80">
-              <div className="flex justify-between text-[11px] text-slate-300">
+              <div className="flex justify-between text-[0.78rem] text-slate-300">
                 <span>Escala previa (antes de pixelar)</span>
                 <span className="font-mono text-sky-300">
                   {pipeline.preprocess.preScalePct}%
@@ -319,7 +319,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               ] as const
             ).map((ctrl) => (
               <label key={ctrl.key} className="block space-y-0.5">
-                <div className="flex justify-between text-[11px] text-slate-400">
+                <div className="flex justify-between text-[0.78rem] text-slate-400">
                   <span>{ctrl.label}</span>
                   <span className="font-mono text-slate-300">{pipeline.preprocess[ctrl.key]}</span>
                 </div>
@@ -343,7 +343,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
         >
           <div className="space-y-2.5 rounded-md border border-slate-800 bg-[#13161c] p-2.5">
             <label className="block space-y-1">
-              <div className="flex justify-between text-[11px] text-slate-400">
+              <div className="flex justify-between text-[0.78rem] text-slate-400">
                 <span>Tamaño de píxel lógico</span>
                 <span className="font-mono text-sky-300 font-semibold">{pipeline.pixelSize} px</span>
               </div>
@@ -360,7 +360,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-0.5">
-                <span className="block text-[11px] text-slate-400">Offset X</span>
+                <span className="block text-[0.78rem] text-slate-400">Offset X</span>
                 <input
                   type="number"
                   min={-16}
@@ -371,7 +371,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                 />
               </label>
               <label className="space-y-0.5">
-                <span className="block text-[11px] text-slate-400">Offset Y</span>
+                <span className="block text-[0.78rem] text-slate-400">Offset Y</span>
                 <input
                   type="number"
                   min={-16}
@@ -387,18 +387,18 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               type="button"
               disabled={!image}
               onClick={handleAutoGrid}
-              className="flex w-full items-center justify-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/10 py-1.5 text-[11px] font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-40 cursor-pointer"
+              className="flex w-full items-center justify-center gap-1.5 rounded border border-sky-500/40 bg-sky-500/10 py-1.5 text-[0.78rem] font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-40 cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Auto-Detectar Rejilla (Pixel Snap)
             </button>
             {autoGridStatus && (
-              <p className="text-[10px] text-slate-400 text-center">{autoGridStatus}</p>
+              <p className="text-[0.72rem] text-slate-400 text-center">{autoGridStatus}</p>
             )}
 
             <div className="border-t border-slate-800 pt-2 space-y-1.5">
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-[11px] text-slate-300">Alfa duro (Alpha Cutoff)</span>
+                <span className="text-[0.78rem] text-slate-300">Alfa duro (Alpha Cutoff)</span>
                 <input
                   type="checkbox"
                   checked={pipeline.alphaCutoffEnabled}
@@ -408,7 +408,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               </label>
               {pipeline.alphaCutoffEnabled && (
                 <label className="block space-y-0.5">
-                  <div className="flex justify-between text-[10px] text-slate-400">
+                  <div className="flex justify-between text-[0.72rem] text-slate-400">
                     <span>Umbral</span>
                     <span className="font-mono text-slate-300">{pipeline.alphaCutoff}</span>
                   </div>
@@ -435,14 +435,14 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             {/* Algorithm & Color Space */}
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1">
-                <span className="block text-[11px] text-slate-400">Cuantización</span>
+                <span className="block text-[0.78rem] text-slate-400">Cuantización</span>
                 <select
                   value={pipeline.quantizeAlgorithm}
                   onChange={(e) =>
                     updatePipeline({ quantizeAlgorithm: e.target.value as QuantizeAlgorithm })
                   }
                   disabled={Boolean(pipeline.lockedPalette) || pipeline.preserveOriginalPalette}
-                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[11px] text-slate-200 disabled:opacity-50"
+                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[0.78rem] text-slate-200 disabled:opacity-50"
                 >
                   <option value="median-cut">Median Cut</option>
                   <option value="kmeans">K-Means</option>
@@ -450,12 +450,12 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               </label>
 
               <label className="space-y-1">
-                <span className="block text-[11px] text-slate-400">Espacio</span>
+                <span className="block text-[0.78rem] text-slate-400">Espacio</span>
                 <select
                   value={pipeline.colorSpace}
                   onChange={(e) => updatePipeline({ colorSpace: e.target.value as ColorSpace })}
                   disabled={pipeline.preserveOriginalPalette}
-                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[11px] text-slate-200 disabled:opacity-50"
+                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[0.78rem] text-slate-200 disabled:opacity-50"
                 >
                   <option value="oklab">Oklab (Perceptual)</option>
                   <option value="lab">CIELAB</option>
@@ -466,7 +466,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             {/* Preserve Original Palette Toggle */}
             <label className="flex items-center justify-between rounded border border-slate-800 bg-[#181c24] px-2.5 py-1.5 cursor-pointer">
-              <span className="text-[11px] text-slate-200">Mantener paleta original</span>
+              <span className="text-[0.78rem] text-slate-200">Mantener paleta original</span>
               <input
                 type="checkbox"
                 checked={pipeline.preserveOriginalPalette}
@@ -482,7 +482,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             {/* Max Colors */}
             <div className="space-y-1">
-              <span className="block text-[11px] text-slate-400">Máximo de colores</span>
+              <span className="block text-[0.78rem] text-slate-400">Máximo de colores</span>
               <div className="grid grid-cols-6 gap-1">
                 {COLOR_COUNTS.map((count) => (
                   <button
@@ -490,7 +490,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                     type="button"
                     disabled={Boolean(pipeline.lockedPalette) || pipeline.preserveOriginalPalette}
                     onClick={() => updatePipeline({ maxColors: count })}
-                    className={`rounded border py-1 font-mono text-[10px] transition cursor-pointer disabled:opacity-40 ${
+                    className={`rounded border py-1 font-mono text-[0.72rem] transition cursor-pointer disabled:opacity-40 ${
                       pipeline.maxColors === count &&
                       !pipeline.lockedPalette &&
                       !pipeline.preserveOriginalPalette
@@ -507,7 +507,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             {/* Locked Palette */}
             <div className="border-t border-slate-800 pt-2 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1 text-[11px] text-slate-300">
+                <span className="flex items-center gap-1 text-[0.78rem] text-slate-300">
                   <Lock className="h-3 w-3 text-amber-400" />
                   Bloqueo de paleta
                 </span>
@@ -515,7 +515,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   <button
                     type="button"
                     onClick={() => setLockedPalette(null, null)}
-                    className="text-[10px] text-rose-400 hover:text-rose-300 cursor-pointer"
+                    className="text-[0.72rem] text-rose-400 hover:text-rose-300 cursor-pointer"
                   >
                     Desbloquear
                   </button>
@@ -529,7 +529,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   if (found) setLockedPalette(found.colors, found.name);
                   else setLockedPalette(null, null);
                 }}
-                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[11px] text-slate-200"
+                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[0.78rem] text-slate-200"
               >
                 <option value="">-- Automática (sin bloqueo) --</option>
                 {BUILTIN_PALETTES.map((p) => (
@@ -554,7 +554,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => gplLockInputRef.current?.click()}
-                  className="flex flex-1 items-center justify-center gap-1 rounded border border-slate-700 bg-[#181c24] py-1 text-[11px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                  className="flex flex-1 items-center justify-center gap-1 rounded border border-slate-700 bg-[#181c24] py-1 text-[0.78rem] text-slate-300 hover:bg-slate-800 cursor-pointer"
                 >
                   <Upload className="h-3 w-3" />
                   Importar .gpl
@@ -562,7 +562,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowHexBox((v) => !v)}
-                  className="flex-1 rounded border border-slate-700 bg-[#181c24] py-1 text-[11px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                  className="flex-1 rounded border border-slate-700 bg-[#181c24] py-1 text-[0.78rem] text-slate-300 hover:bg-slate-800 cursor-pointer"
                 >
                   Pegar HEX
                 </button>
@@ -575,12 +575,12 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                     placeholder="#182329, #306230, #8BAC0F..."
                     value={hexInput}
                     onChange={(e) => setHexInput(e.target.value)}
-                    className="w-full rounded border border-slate-700 bg-[#181c24] p-1.5 font-mono text-[10px] text-slate-200"
+                    className="w-full rounded border border-slate-700 bg-[#181c24] p-1.5 font-mono text-[0.72rem] text-slate-200"
                   />
                   <button
                     type="button"
                     onClick={handleApplyHex}
-                    className="w-full rounded bg-sky-600 py-1 text-[11px] font-medium text-white hover:bg-sky-500 cursor-pointer"
+                    className="w-full rounded bg-sky-600 py-1 text-[0.78rem] font-medium text-white hover:bg-sky-500 cursor-pointer"
                   >
                     Aplicar HEX
                   </button>
@@ -591,7 +591,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             {/* Palette Swap */}
             <div className="border-t border-slate-800 pt-2 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1 text-[11px] text-slate-300">
+                <span className="flex items-center gap-1 text-[0.78rem] text-slate-300">
                   <RefreshCw className="h-3 w-3 text-purple-400" />
                   Palette Swap (por índice)
                 </span>
@@ -599,7 +599,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   <button
                     type="button"
                     onClick={() => setSwapPalette(null, null)}
-                    className="text-[10px] text-rose-400 hover:text-rose-300 cursor-pointer"
+                    className="text-[0.72rem] text-rose-400 hover:text-rose-300 cursor-pointer"
                   >
                     Quitar
                   </button>
@@ -614,7 +614,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                     if (found) setSwapPalette(found.colors, found.name);
                     else setSwapPalette(null, null);
                   }}
-                  className="flex-1 rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[11px] text-slate-200"
+                  className="flex-1 rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[0.78rem] text-slate-200"
                 >
                   <option value="">Sin intercambio</option>
                   {BUILTIN_PALETTES.map((p) => (
@@ -638,7 +638,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   type="button"
                   onClick={() => gplSwapInputRef.current?.click()}
                   title="Cargar .gpl para swap"
-                  className="rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                  className="rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[0.78rem] text-slate-300 hover:bg-slate-800 cursor-pointer"
                 >
                   .gpl
                 </button>
@@ -648,7 +648,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             {/* Active Palette Swatches + GPL Exporter & Editor */}
             {activePalette.length > 0 && (
               <div className="border-t border-slate-800 pt-2 space-y-2">
-                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                <div className="flex items-center justify-between text-[0.72rem] text-slate-400">
                   <span>Paleta activa ({activePalette.length})</span>
                   <div className="flex items-center gap-1.5">
                     {!pipeline.lockedPalette && (
@@ -725,7 +725,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                         );
                       }}
                       title="Añadir rampa de 5 tonos (sombras y luces)"
-                      className="inline-flex items-center gap-0.5 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-[10px] text-amber-300 hover:bg-slate-800 cursor-pointer"
+                      className="inline-flex items-center gap-0.5 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-[0.72rem] text-amber-300 hover:bg-slate-800 cursor-pointer"
                     >
                       <Plus className="h-3 w-3" />
                       Rampa
@@ -759,7 +759,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             <select
               value={pipeline.ditherMethod}
               onChange={(e) => updatePipeline({ ditherMethod: e.target.value as DitherMethod })}
-              className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1.5 text-[11px] text-slate-200"
+              className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1.5 text-[0.78rem] text-slate-200"
             >
               <option value="none">Ninguno (Sólido)</option>
               <option value="bayer2x2">Bayer 2×2 (Ordenado)</option>
@@ -769,7 +769,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             {pipeline.ditherMethod !== 'none' && (
               <label className="block space-y-0.5">
-                <div className="flex justify-between text-[11px] text-slate-400">
+                <div className="flex justify-between text-[0.78rem] text-slate-400">
                   <span>Intensidad</span>
                   <span className="font-mono text-slate-300">{pipeline.ditherIntensity}%</span>
                 </div>
@@ -808,7 +808,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                 onClick={() =>
                   setActiveTool(activeTool === 'eyedropper-bg' ? 'pan' : 'eyedropper-bg')
                 }
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded border py-1.5 text-[11px] font-medium transition cursor-pointer disabled:opacity-40 ${
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded border py-1.5 text-[0.78rem] font-medium transition cursor-pointer disabled:opacity-40 ${
                   activeTool === 'eyedropper-bg'
                     ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
                     : 'border-slate-700 bg-[#181c24] text-slate-300 hover:bg-slate-800'
@@ -835,7 +835,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </div>
 
             {pipeline.background.keyColor && (
-              <div className="flex justify-between text-[10px] text-slate-400">
+              <div className="flex justify-between text-[0.72rem] text-slate-400">
                 <span>Color clave:</span>
                 <span className="font-mono text-slate-200">
                   {rgbToHex(pipeline.background.keyColor)}
@@ -844,13 +844,13 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             )}
 
             <label className="block space-y-1">
-              <span className="block text-[11px] text-slate-400">Modo de eliminación</span>
+              <span className="block text-[0.78rem] text-slate-400">Modo de eliminación</span>
               <select
                 value={pipeline.background.mode}
                 onChange={(e) =>
                   updateBackground({ mode: e.target.value as BackgroundRemovalMode })
                 }
-                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[11px] text-slate-200"
+                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[0.78rem] text-slate-200"
               >
                 <option value="flood-fill">Flood-Fill desde bordes (seguro)</option>
                 <option value="global">Global (Chroma Key completo)</option>
@@ -858,7 +858,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </label>
 
             <label className="block space-y-0.5">
-              <div className="flex justify-between text-[11px] text-slate-400">
+              <div className="flex justify-between text-[0.78rem] text-slate-400">
                 <span>Tolerancia cromática</span>
                 <span className="font-mono text-slate-300">
                   {Math.min(20, pipeline.background.tolerance)}%
@@ -876,7 +876,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </label>
 
             <label className="block space-y-0.5">
-              <div className="flex justify-between text-[11px] text-slate-400">
+              <div className="flex justify-between text-[0.78rem] text-slate-400">
                 <span>Limpieza de halos (De-fringe)</span>
                 <span className="font-mono text-slate-300">
                   {pipeline.background.defringePasses}
@@ -894,7 +894,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </label>
 
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-[11px] text-slate-300">Eliminar píxeles sueltos (Despeckle)</span>
+              <span className="text-[0.78rem] text-slate-300">Eliminar píxeles sueltos (Despeckle)</span>
               <input
                 type="checkbox"
                 checked={pipeline.background.despeckle}
@@ -923,13 +923,13 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
           <div className="space-y-2 rounded-md border border-slate-800 bg-[#13161c] p-2.5">
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1">
-                <span className="block text-[11px] text-slate-400">Conectividad</span>
+                <span className="block text-[0.78rem] text-slate-400">Conectividad</span>
                 <select
                   value={pipeline.outline.connectivity}
                   onChange={(e) =>
                     updateOutline({ connectivity: Number(e.target.value) as 4 | 8 })
                   }
-                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[11px] text-slate-200"
+                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[0.78rem] text-slate-200"
                 >
                   <option value={4}>4 direcciones</option>
                   <option value={8}>8 direcciones</option>
@@ -937,13 +937,13 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               </label>
 
               <label className="space-y-1">
-                <span className="block text-[11px] text-slate-400">Color</span>
+                <span className="block text-[0.78rem] text-slate-400">Color</span>
                 <select
                   value={pipeline.outline.mode}
                   onChange={(e) =>
                     updateOutline({ mode: e.target.value as OutlineColorMode })
                   }
-                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[11px] text-slate-200"
+                  className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-1 text-[0.78rem] text-slate-200"
                 >
                   <option value="black">Negro (#000)</option>
                   <option value="palette-dark">Oscuro paleta</option>
@@ -954,7 +954,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             {pipeline.outline.mode === 'custom' && (
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] text-slate-400">Color personalizado</span>
+                <span className="text-[0.78rem] text-slate-400">Color personalizado</span>
                 <input
                   type="color"
                   value={rgbToHex(pipeline.outline.customColor)}
@@ -977,7 +977,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
           <div className="space-y-2.5 rounded-md border border-slate-800 bg-[#13161c] p-2.5">
             <div className="space-y-1.5">
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-[11px] font-medium text-slate-200">Sombra de suelo</span>
+                <span className="text-[0.78rem] font-medium text-slate-200">Sombra de suelo</span>
                 <input
                   type="checkbox"
                   checked={pipeline.effects?.shadow.enabled ?? false}
@@ -1000,7 +1000,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               {pipeline.effects?.shadow.enabled && (
                 <div className="space-y-1.5 pl-1 border-l-2 border-slate-800">
                   <label className="block space-y-0.5">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-[0.72rem] text-slate-400">
                       <span>Opacidad</span>
                       <span className="font-mono">{pipeline.effects.shadow.opacity}%</span>
                     </div>
@@ -1019,7 +1019,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Ancho (%)</span>
+                      <span className="text-[0.72rem] text-slate-400">Ancho (%)</span>
                       <input
                         type="number"
                         min={20}
@@ -1033,11 +1033,11 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                             }
                           })
                         }
-                        className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-0.5 font-mono text-[11px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-0.5 font-mono text-[0.78rem] text-slate-200"
                       />
                     </label>
                     <label className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Offset Y</span>
+                      <span className="text-[0.72rem] text-slate-400">Offset Y</span>
                       <input
                         type="number"
                         min={-8}
@@ -1051,7 +1051,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                             }
                           })
                         }
-                        className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-0.5 font-mono text-[11px] text-slate-200"
+                        className="w-full rounded border border-slate-700 bg-[#181c24] px-1.5 py-0.5 font-mono text-[0.78rem] text-slate-200"
                       />
                     </label>
                   </div>
@@ -1061,7 +1061,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             <div className="space-y-1.5 border-t border-slate-800 pt-2">
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-[11px] font-medium text-slate-200">Reflejo agua/hielo</span>
+                <span className="text-[0.78rem] font-medium text-slate-200">Reflejo agua/hielo</span>
                 <input
                   type="checkbox"
                   checked={pipeline.effects?.reflection.enabled ?? false}
@@ -1083,7 +1083,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               {pipeline.effects?.reflection.enabled && (
                 <div className="space-y-1.5 pl-1 border-l-2 border-slate-800">
                   <label className="block space-y-0.5">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-[0.72rem] text-slate-400">
                       <span>Opacidad</span>
                       <span className="font-mono">{pipeline.effects.reflection.opacity}%</span>
                     </div>
@@ -1104,7 +1104,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                     />
                   </label>
                   <label className="flex items-center justify-between cursor-pointer">
-                    <span className="text-[10px] text-slate-300">Ondulación (Ripple)</span>
+                    <span className="text-[0.72rem] text-slate-300">Ondulación (Ripple)</span>
                     <input
                       type="checkbox"
                       checked={pipeline.effects.reflection.ripple}
@@ -1152,7 +1152,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   key={tool.id}
                   type="button"
                   onClick={() => setActiveTool(tool.id)}
-                  className={`flex flex-col items-center justify-center gap-0.5 rounded border py-1.5 text-[10px] transition cursor-pointer ${
+                  className={`flex flex-col items-center justify-center gap-0.5 rounded border py-1.5 text-[0.72rem] transition cursor-pointer ${
                     activeTool === tool.id
                       ? 'border-sky-500 bg-sky-500/20 text-sky-200'
                       : 'border-slate-800 bg-[#181c24] text-slate-400 hover:text-slate-200'
@@ -1168,7 +1168,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             {(activeTool === 'wand' || activeTool === 'select-color' || selection.size > 0) && (
               <div className="space-y-2 rounded border border-sky-500/30 bg-sky-950/20 p-2">
                 <label className="block space-y-0.5">
-                  <div className="flex justify-between text-[10px] text-slate-300">
+                  <div className="flex justify-between text-[0.72rem] text-slate-300">
                     <span>Tolerancia selección</span>
                     <span className="font-mono text-sky-300">{selectionTolerance}%</span>
                   </div>
@@ -1185,7 +1185,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
                 {selection.size > 0 ? (
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-[10px] text-sky-300">
+                    <div className="flex justify-between text-[0.72rem] text-sky-300">
                       <span>{selection.size} px seleccionados</span>
                       <span className="text-slate-400">Shift+clic suma</span>
                     </div>
@@ -1194,7 +1194,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                         type="button"
                         onClick={deleteSelection}
                         title="Borrar píxeles seleccionados (Supr)"
-                        className="rounded border border-rose-500/40 bg-rose-500/15 py-1 text-[10px] text-rose-200 hover:bg-rose-500/25 cursor-pointer"
+                        className="rounded border border-rose-500/40 bg-rose-500/15 py-1 text-[0.72rem] text-rose-200 hover:bg-rose-500/25 cursor-pointer"
                       >
                         Borrar
                       </button>
@@ -1202,7 +1202,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                         type="button"
                         onClick={fillSelectionWithBrush}
                         title="Rellenar selección con el color activo"
-                        className="rounded border border-sky-500/40 bg-sky-500/15 py-1 text-[10px] text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+                        className="rounded border border-sky-500/40 bg-sky-500/15 py-1 text-[0.72rem] text-sky-200 hover:bg-sky-500/25 cursor-pointer"
                       >
                         Rellenar
                       </button>
@@ -1210,7 +1210,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                         type="button"
                         onClick={invertSelection}
                         title="Invertir selección"
-                        className="rounded border border-slate-700 bg-[#181c24] py-1 text-[10px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                        className="rounded border border-slate-700 bg-[#181c24] py-1 text-[0.72rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
                       >
                         Invertir
                       </button>
@@ -1218,14 +1218,14 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                         type="button"
                         onClick={clearSelection}
                         title="Deseleccionar (Esc)"
-                        className="rounded border border-slate-700 bg-[#181c24] py-1 text-[10px] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                        className="rounded border border-slate-700 bg-[#181c24] py-1 text-[0.72rem] text-slate-300 hover:bg-slate-800 cursor-pointer"
                       >
                         Quitar
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[0.72rem] text-slate-400">
                     Haz clic en el lienzo derecho (Shift+clic añade a la selección).
                   </p>
                 )}
@@ -1234,14 +1234,14 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             {/* Brush Size Selector */}
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-slate-400">Tamaño:</span>
+              <span className="text-[0.78rem] text-slate-400">Tamaño:</span>
               <div className="grid flex-1 grid-cols-4 gap-1">
                 {[1, 2, 3, 4].map((sz) => (
                   <button
                     key={sz}
                     type="button"
                     onClick={() => setBrushSize(sz)}
-                    className={`rounded border py-0.5 font-mono text-[10px] cursor-pointer ${
+                    className={`rounded border py-0.5 font-mono text-[0.72rem] cursor-pointer ${
                       brushSize === sz
                         ? 'border-sky-500 bg-sky-500/20 text-sky-200 font-semibold'
                         : 'border-slate-800 bg-[#181c24] text-slate-400 hover:text-slate-200'
@@ -1261,7 +1261,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   onChange={(e) => setBrushColor(e.target.value)}
                   className="h-6 w-7 cursor-pointer rounded border border-slate-700 bg-[#181c24] p-0.5"
                 />
-                <span className="font-mono text-[10px] text-slate-300 uppercase">
+                <span className="font-mono text-[0.72rem] text-slate-300 uppercase">
                   {brushColor}
                 </span>
               </div>
@@ -1300,7 +1300,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             {/* Quick Palette Swatches for Instant Selection */}
             {activePalette.length > 0 && (
               <div className="border-t border-slate-800 pt-2">
-                <span className="mb-1 block text-[10px] text-slate-400">
+                <span className="mb-1 block text-[0.72rem] text-slate-400">
                   Paleta rápida (1 clic):
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -1331,7 +1331,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               </div>
             )}
 
-            <p className="text-[10px] text-slate-500">
+            <p className="text-[0.72rem] text-slate-500">
               Consejo: mantén <kbd className="rounded bg-slate-800 px-1 text-slate-300">Espacio</kbd> o usa clic central para mover el lienzo.
             </p>
           </div>
@@ -1347,7 +1347,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
               type="button"
               disabled={!image}
               onClick={resetView}
-              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-200 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 text-[0.78rem] text-slate-400 hover:text-slate-200 disabled:opacity-40 cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />
               Centrar
@@ -1356,7 +1356,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
         >
           <div className="space-y-2 rounded-md border border-slate-800 bg-[#13161c] p-2.5">
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-[11px] text-slate-300">Damero transparente</span>
+              <span className="text-[0.78rem] text-slate-300">Damero transparente</span>
               <input
                 type="checkbox"
                 checked={showCheckerboard}
@@ -1366,7 +1366,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </label>
 
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-[11px] text-slate-300">Mostrar rejilla</span>
+              <span className="text-[0.78rem] text-slate-300">Mostrar rejilla</span>
               <input
                 type="checkbox"
                 checked={grid.enabled}
@@ -1381,7 +1381,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   key={size}
                   type="button"
                   onClick={() => updateGrid({ size, enabled: true })}
-                  className={`rounded border py-1 font-mono text-[11px] cursor-pointer ${
+                  className={`rounded border py-1 font-mono text-[0.78rem] cursor-pointer ${
                     grid.size === size
                       ? 'border-sky-500/60 bg-sky-500/15 text-sky-300'
                       : 'border-slate-800 bg-[#181c24] text-slate-400'
@@ -1393,11 +1393,11 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </div>
 
             <label className="block space-y-1">
-              <span className="block text-[10px] text-slate-400">Escala de rejilla</span>
+              <span className="block text-[0.72rem] text-slate-400">Escala de rejilla</span>
               <select
                 value={grid.unit}
                 onChange={(e) => updateGrid({ unit: e.target.value as GridUnit })}
-                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[11px] text-slate-200"
+                className="w-full rounded border border-slate-700 bg-[#181c24] px-2 py-1 text-[0.78rem] text-slate-200"
               >
                 <option value="logical">Píxeles lógicos (Pixel Art)</option>
                 <option value="source">Píxeles imagen fuente (1:1)</option>
@@ -1406,7 +1406,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-0.5">
-                <span className="block text-[10px] text-slate-400">Grid Offset X</span>
+                <span className="block text-[0.72rem] text-slate-400">Grid Offset X</span>
                 <input
                   type="number"
                   min={-grid.size}
@@ -1417,7 +1417,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                 />
               </label>
               <label className="space-y-0.5">
-                <span className="block text-[10px] text-slate-400">Grid Offset Y</span>
+                <span className="block text-[0.72rem] text-slate-400">Grid Offset Y</span>
                 <input
                   type="number"
                   min={-grid.size}

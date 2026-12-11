@@ -132,7 +132,8 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
       `${presetName.replace(/\s+/g, '_')}.json`,
       'json',
       'Preset JSON',
-      'Guardar Preset JSON'
+      'Guardar Preset JSON',
+      '07_presets'
     );
     if (saved) setSummary(`Preset guardado: ${saved}`);
   };
@@ -217,7 +218,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
           <aside className="w-80 shrink-0 space-y-4 overflow-y-auto border-r border-slate-800 bg-[#14171f] p-4 text-xs">
             {/* Presets JSON */}
             <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-3">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                 Preset JSON
               </span>
               <input
@@ -238,7 +239,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={() => presetInputRef.current?.click()}
-                  className="flex flex-1 items-center justify-center gap-1 rounded border border-slate-700 bg-[#14171f] py-1.5 text-[11px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                  className="flex flex-1 items-center justify-center gap-1 rounded border border-slate-700 bg-[#14171f] py-1.5 text-[0.78rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   Cargar JSON
@@ -246,7 +247,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={handleSavePreset}
-                  className="flex flex-1 items-center justify-center gap-1 rounded border border-slate-700 bg-[#14171f] py-1.5 text-[11px] text-sky-300 hover:bg-slate-800 cursor-pointer"
+                  className="flex flex-1 items-center justify-center gap-1 rounded border border-slate-700 bg-[#14171f] py-1.5 text-[0.78rem] text-sky-300 hover:bg-slate-800 cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5" />
                   Guardar JSON
@@ -256,13 +257,13 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
 
             {/* Batch Mode */}
             <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-3">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                 Modo de Procesamiento
               </span>
               <select
                 value={mode}
                 onChange={(e) => setMode(e.target.value as BatchOutputMode)}
-                className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1.5 text-[11px] text-slate-200"
+                className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1.5 text-[0.78rem] text-slate-200"
               >
                 <option value="image">Imagen Pixel Art limpia</option>
                 <option value="tileset">Tileset Modular (corte + deduplicación)</option>
@@ -272,7 +273,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
               {mode === 'tileset' && (
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Tile Ancho</span>
+                    <span className="text-[0.72rem] text-slate-400">Tile Ancho</span>
                     <input
                       type="number"
                       min={4}
@@ -284,7 +285,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                     />
                   </label>
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Tile Alto</span>
+                    <span className="text-[0.72rem] text-slate-400">Tile Alto</span>
                     <input
                       type="number"
                       min={4}
@@ -301,7 +302,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
               {mode === 'animation' && (
                 <div className="grid grid-cols-3 gap-1.5 pt-1">
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Filas</span>
+                    <span className="text-[0.72rem] text-slate-400">Filas</span>
                     <input
                       type="number"
                       min={1}
@@ -313,7 +314,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                     />
                   </label>
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">Cols</span>
+                    <span className="text-[0.72rem] text-slate-400">Cols</span>
                     <input
                       type="number"
                       min={1}
@@ -325,7 +326,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                     />
                   </label>
                   <label className="space-y-0.5">
-                    <span className="text-[10px] text-slate-400">FPS</span>
+                    <span className="text-[0.72rem] text-slate-400">FPS</span>
                     <input
                       type="number"
                       min={1}
@@ -343,7 +344,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
 
             {/* Output Formats */}
             <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-3">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                 Formatos de Salida
               </span>
               <label className="flex items-center justify-between cursor-pointer">
@@ -379,18 +380,18 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
 
             {/* Output Folder */}
             <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-3">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-300">
                 Carpeta de Destino
               </span>
               <button
                 type="button"
                 onClick={handleSelectOutput}
-                className="flex w-full items-center justify-center gap-1.5 rounded border border-slate-700 bg-[#14171f] py-1.5 text-[11px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                className="flex w-full items-center justify-center gap-1.5 rounded border border-slate-700 bg-[#14171f] py-1.5 text-[0.78rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
               >
                 <FolderOutput className="h-3.5 w-3.5 text-amber-400" />
                 Elegir carpeta destino
               </button>
-              <p className="truncate text-[10px] text-slate-400" title={outputDir}>
+              <p className="truncate text-[0.72rem] text-slate-400" title={outputDir}>
                 {outputDir || 'Ninguna carpeta seleccionada'}
               </p>
             </div>
@@ -423,7 +424,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                 type="button"
                 disabled={running || files.length === 0}
                 onClick={() => setFiles([])}
-                className="inline-flex items-center gap-1 text-[11px] text-rose-400 hover:text-rose-300 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[0.78rem] text-rose-400 hover:text-rose-300 disabled:opacity-40 cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Vaciar cola ({files.length})
@@ -440,7 +441,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                 files.map((fp) => (
                   <div
                     key={fp}
-                    className="flex items-center justify-between rounded bg-[#14171f] px-2.5 py-1 text-[11px]"
+                    className="flex items-center justify-between rounded bg-[#14171f] px-2.5 py-1 text-[0.78rem]"
                   >
                     <span className="truncate text-slate-300" title={fp}>
                       {fp}
@@ -460,7 +461,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
 
             {/* Progress Bar */}
             <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-slate-400">
+              <div className="flex justify-between text-[0.78rem] text-slate-400">
                 <span>Progreso</span>
                 <span className="font-mono">
                   {progress.completed} / {progress.total} ({pct}%)
@@ -477,12 +478,12 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
             {/* Execution Logs */}
             <div className="flex-1 overflow-y-auto rounded-lg border border-slate-800 bg-[#0d1015] p-2.5 space-y-1">
               {logs.length === 0 ? (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[0.78rem] text-slate-500">
                   Registro de procesamiento por lotes...
                 </p>
               ) : (
                 logs.map((log, i) => (
-                  <div key={i} className="flex items-center justify-between text-[11px]">
+                  <div key={i} className="flex items-center justify-between text-[0.78rem]">
                     <span className="flex items-center gap-1.5 truncate text-slate-300">
                       {log.ok ? (
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -491,7 +492,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
                       )}
                       <span className="truncate">{log.fileName}</span>
                     </span>
-                    <span className={`ml-2 shrink-0 font-mono text-[10px] ${log.ok ? 'text-slate-400' : 'text-rose-400'}`}>
+                    <span className={`ml-2 shrink-0 font-mono text-[0.72rem] ${log.ok ? 'text-slate-400' : 'text-rose-400'}`}>
                       {log.message}
                     </span>
                   </div>
@@ -503,7 +504,7 @@ export const BatchModal: React.FC<BatchModalProps> = ({ isOpen, onClose }) => {
 
         {/* Footer */}
         <footer className="flex h-14 shrink-0 items-center justify-between border-t border-slate-800 bg-[#14171f] px-5 text-xs">
-          <span className="truncate max-w-md text-[11px] text-emerald-400">{summary ?? ''}</span>
+          <span className="truncate max-w-md text-[0.78rem] text-emerald-400">{summary ?? ''}</span>
           <div className="flex items-center gap-2.5">
             {running ? (
               <button

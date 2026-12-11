@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, nativeImage, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, shell } from 'electron';
 import { spawn } from 'node:child_process';
 import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { cpus } from 'node:os';
@@ -6,6 +6,29 @@ import { basename, extname, join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import type { StudioPreset } from '../src/pixel-engine/presets';
 import type { BatchWorkerResult, BatchWorkerTask } from './workers/batchWorker';
+
+const SESSION_SUBDIRS = [
+  '01_originales',
+  '02_paletas',
+  '03_tilesets',
+  '04_props',
+  '05_animaciones',
+  '06_parallax',
+  '07_presets'
+];
+
+const SESSION_FILE_NAME = 'sesion.pixeles.json';
+
+function getUserLayoutsFilePath(): string {
+  return join(app.getPath('userData'), 'pixeles-layouts.json');
+}
+
+async function ensureSessionFolders(folderPath: string): Promise<void> {
+  await mkdir(folderPath, { recursive: true });
+  for (const sub of SESSION_SUBDIRS) {
+    await mkdir(join(folderPath, sub), { recursive: true });
+  }
+}
 
 export interface OpenedImagePayload {
   filePath: string;
@@ -44,6 +67,8 @@ function createWindow(): void {
     minHeight: 700,
     backgroundColor: '#13161c',
     title: 'Pixeles',
+    icon: join(__dirname, '../../resources/icon.png'),
+    autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
@@ -60,24 +85,29 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
-  ipcMain.handle('dialog:openImage', async (): Promise<OpenedImagePayload | null> => {
-    const result = await dialog.showOpenDialog({
-      title: 'Abrir imagen de referencia',
-      properties: ['openFile'],
-      filters: [
-        {
-          name: 'Imágenes soportadas',
-          extensions: ['png', 'jpg', 'jpeg', 'webp']
-        }
-      ]
-    });
+  Menu.setApplicationMenu(null);
+  ipcMain.handle(
+    'dialog:openImage',
+    async (_event, defaultPath?: string): Promise<OpenedImagePayload | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Abrir imagen de referencia',
+        defaultPath: defaultPath || undefined,
+        properties: ['openFile'],
+        filters: [
+          {
+            name: 'Imágenes soportadas',
+            extensions: ['png', 'jpg', 'jpeg', 'webp']
+          }
+        ]
+      });
 
-    if (result.canceled || result.filePaths.length === 0) {
-      return null;
+      if (result.canceled || result.filePaths.length === 0) {
+        return null;
+      }
+
+      return readImagePayload(result.filePaths[0]);
     }
-
-    return readImagePayload(result.filePaths[0]);
-  });
+  );
 
   ipcMain.handle('file:readImage', async (_event, filePath: string): Promise<OpenedImagePayload | null> => {
     if (!filePath) return null;
@@ -215,14 +245,97 @@ app.whenReady().then(() => {
     return files.sort();
   });
 
-  ipcMain.handle('dialog:selectOutputFolder', async (): Promise<string | null> => {
-    const result = await dialog.showOpenDialog({
-      title: 'Seleccionar carpeta de destino',
-      properties: ['openDirectory', 'createDirectory']
-    });
-    if (result.canceled || result.filePaths.length === 0) return null;
-    return result.filePaths[0];
+  ipcMain.handle(
+    'dialog:selectOutputFolder',
+    async (_event, defaultPath?: string): Promise<string | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Seleccionar carpeta de destino',
+        defaultPath: defaultPath || undefined,
+        properties: ['openDirectory', 'createDirectory']
+      });
+      if (result.canceled || result.filePaths.length === 0) return null;
+      return result.filePaths[0];
+    }
+  );
+
+  ipcMain.handle('layouts:readUser', async (): Promise<unknown | null> => {
+    try {
+      const raw = await readFile(getUserLayoutsFilePath(), 'utf8');
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
   });
+
+  ipcMain.handle('layouts:writeUser', async (_event, payload: unknown): Promise<void> => {
+    const target = getUserLayoutsFilePath();
+    await mkdir(app.getPath('userData'), { recursive: true });
+    await writeFile(target, JSON.stringify(payload, null, 2), 'utf8');
+  });
+
+  ipcMain.handle(
+    'session:create',
+    async (
+      _event,
+      initialData: unknown
+    ): Promise<{ sessionPath: string; sessionName: string; data: unknown } | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Seleccionar carpeta para Nueva Sesión',
+        properties: ['openDirectory', 'createDirectory']
+      });
+      if (result.canceled || result.filePaths.length === 0) return null;
+      const folderPath = result.filePaths[0];
+      await ensureSessionFolders(folderPath);
+      await writeFile(
+        join(folderPath, SESSION_FILE_NAME),
+        JSON.stringify(initialData, null, 2),
+        'utf8'
+      );
+      return {
+        sessionPath: folderPath,
+        sessionName: basename(folderPath),
+        data: initialData
+      };
+    }
+  );
+
+  ipcMain.handle(
+    'session:open',
+    async (): Promise<{ sessionPath: string; sessionName: string; data: unknown | null } | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Abrir carpeta de Sesión',
+        properties: ['openDirectory']
+      });
+      if (result.canceled || result.filePaths.length === 0) return null;
+      const folderPath = result.filePaths[0];
+      await ensureSessionFolders(folderPath);
+      let data: unknown | null = null;
+      try {
+        const raw = await readFile(join(folderPath, SESSION_FILE_NAME), 'utf8');
+        data = JSON.parse(raw);
+      } catch {
+        data = null;
+      }
+      return {
+        sessionPath: folderPath,
+        sessionName: basename(folderPath),
+        data
+      };
+    }
+  );
+
+  ipcMain.handle(
+    'session:save',
+    async (_event, options: { sessionPath: string; data: unknown }): Promise<void> => {
+      if (!options.sessionPath) return;
+      await ensureSessionFolders(options.sessionPath);
+      await writeFile(
+        join(options.sessionPath, SESSION_FILE_NAME),
+        JSON.stringify(options.data, null, 2),
+        'utf8'
+      );
+    }
+  );
 
   ipcMain.handle(
     'fs:saveFilesToFolder',
@@ -503,14 +616,97 @@ app.whenReady().then(() => {
     return files.sort();
   });
 
-  ipcMain.handle('dialog:selectOutputFolder', async (): Promise<string | null> => {
-    const result = await dialog.showOpenDialog({
-      title: 'Seleccionar carpeta de destino',
-      properties: ['openDirectory', 'createDirectory']
-    });
-    if (result.canceled || result.filePaths.length === 0) return null;
-    return result.filePaths[0];
+  ipcMain.handle(
+    'dialog:selectOutputFolder',
+    async (_event, defaultPath?: string): Promise<string | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Seleccionar carpeta de destino',
+        defaultPath: defaultPath || undefined,
+        properties: ['openDirectory', 'createDirectory']
+      });
+      if (result.canceled || result.filePaths.length === 0) return null;
+      return result.filePaths[0];
+    }
+  );
+
+  ipcMain.handle('layouts:readUser', async (): Promise<unknown | null> => {
+    try {
+      const raw = await readFile(getUserLayoutsFilePath(), 'utf8');
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
   });
+
+  ipcMain.handle('layouts:writeUser', async (_event, payload: unknown): Promise<void> => {
+    const target = getUserLayoutsFilePath();
+    await mkdir(app.getPath('userData'), { recursive: true });
+    await writeFile(target, JSON.stringify(payload, null, 2), 'utf8');
+  });
+
+  ipcMain.handle(
+    'session:create',
+    async (
+      _event,
+      initialData: unknown
+    ): Promise<{ sessionPath: string; sessionName: string; data: unknown } | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Seleccionar carpeta para Nueva Sesión',
+        properties: ['openDirectory', 'createDirectory']
+      });
+      if (result.canceled || result.filePaths.length === 0) return null;
+      const folderPath = result.filePaths[0];
+      await ensureSessionFolders(folderPath);
+      await writeFile(
+        join(folderPath, SESSION_FILE_NAME),
+        JSON.stringify(initialData, null, 2),
+        'utf8'
+      );
+      return {
+        sessionPath: folderPath,
+        sessionName: basename(folderPath),
+        data: initialData
+      };
+    }
+  );
+
+  ipcMain.handle(
+    'session:open',
+    async (): Promise<{ sessionPath: string; sessionName: string; data: unknown | null } | null> => {
+      const result = await dialog.showOpenDialog({
+        title: 'Abrir carpeta de Sesión',
+        properties: ['openDirectory']
+      });
+      if (result.canceled || result.filePaths.length === 0) return null;
+      const folderPath = result.filePaths[0];
+      await ensureSessionFolders(folderPath);
+      let data: unknown | null = null;
+      try {
+        const raw = await readFile(join(folderPath, SESSION_FILE_NAME), 'utf8');
+        data = JSON.parse(raw);
+      } catch {
+        data = null;
+      }
+      return {
+        sessionPath: folderPath,
+        sessionName: basename(folderPath),
+        data
+      };
+    }
+  );
+
+  ipcMain.handle(
+    'session:save',
+    async (_event, options: { sessionPath: string; data: unknown }): Promise<void> => {
+      if (!options.sessionPath) return;
+      await ensureSessionFolders(options.sessionPath);
+      await writeFile(
+        join(options.sessionPath, SESSION_FILE_NAME),
+        JSON.stringify(options.data, null, 2),
+        'utf8'
+      );
+    }
+  );
 
   ipcMain.handle(
     'fs:saveFilesToFolder',

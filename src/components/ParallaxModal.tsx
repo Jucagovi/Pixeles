@@ -31,6 +31,7 @@ import {
 } from '@/pixel-engine/parallaxBuilder';
 import { runPixelPipeline } from '@/pixel-engine/pipeline';
 import type { PixelBuffer } from '@/pixel-engine/types';
+import { useSessionStore } from '@/store/useSessionStore';
 import { useStudioStore } from '@/store/useStudioStore';
 import {
   mergeTouchupsIntoBuffer,
@@ -335,7 +336,8 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
       `${baseName}_parallax.aseprite`,
       'aseprite',
       'Archivo Aseprite multicapa',
-      'Exportar Parallax .aseprite'
+      'Exportar Parallax .aseprite',
+      '06_parallax'
     );
     if (saved) setExportStatus(`.aseprite multicapa guardado: ${saved}`);
   };
@@ -348,14 +350,16 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
       `${baseName}_parallax.json`,
       'json',
       'Metadatos Parallax JSON',
-      'Exportar Metadatos Parallax'
+      'Exportar Metadatos Parallax',
+      '06_parallax'
     );
     if (saved) setExportStatus(`JSON guardado: ${saved}`);
   };
 
   const handleExportFolder = async () => {
     if (!window.pixelForgeAPI) return;
-    const folder = await window.pixelForgeAPI.selectOutputFolder();
+    const defaultDir = useSessionStore.getState().getSubdirPath('06_parallax');
+    const folder = await window.pixelForgeAPI.selectOutputFolder(defaultDir);
     if (!folder) return;
 
     const visibleLayers = buildAllLayers().filter((l) => l.config.visible);
@@ -428,7 +432,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
           {/* Left: Layer Stack & Presets */}
           <aside className="w-72 shrink-0 flex flex-col border-r border-slate-800 bg-[#14171f] p-4 text-xs space-y-4 overflow-y-auto">
             <div className="space-y-1.5">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                 Dividir imagen en capas
               </span>
               <div className="grid grid-cols-3 gap-1.5">
@@ -441,7 +445,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       setLayers(next);
                       setSelectedLayerId(next[0].id);
                     }}
-                    className="rounded border border-slate-700 bg-[#181c24] py-1.5 font-mono text-[11px] text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    className="rounded border border-slate-700 bg-[#181c24] py-1.5 font-mono text-[0.78rem] text-slate-200 hover:bg-slate-800 cursor-pointer"
                   >
                     {cnt} capas
                   </button>
@@ -451,7 +455,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <span className="text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                   Capas ({layers.length})
                 </span>
                 <input
@@ -489,7 +493,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       setViewTab('editor');
                     }}
                     title="Añadir nueva franja sobre la imagen"
-                    className="inline-flex items-center gap-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+                    className="inline-flex items-center gap-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[0.72rem] text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
                   >
                     <Plus className="h-3 w-3" />
                     Franja
@@ -498,7 +502,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                     type="button"
                     onClick={() => layerFileInputRef.current?.click()}
                     title="Añadir capa desde archivo de imagen"
-                    className="inline-flex items-center gap-0.5 rounded border border-sky-500/40 bg-sky-500/10 px-1.5 py-0.5 text-[10px] text-sky-300 hover:bg-sky-500/20 cursor-pointer"
+                    className="inline-flex items-center gap-0.5 rounded border border-sky-500/40 bg-sky-500/10 px-1.5 py-0.5 text-[0.72rem] text-sky-300 hover:bg-sky-500/20 cursor-pointer"
                   >
                     <Plus className="h-3 w-3" />
                     Imagen
@@ -528,11 +532,11 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       >
                         {layer.visible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5 opacity-50" />}
                       </button>
-                      <span className="truncate text-[11px] text-slate-200">{layer.name}</span>
+                      <span className="truncate text-[0.78rem] text-slate-200">{layer.name}</span>
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0 ml-1">
-                      <span className="font-mono text-[10px] text-sky-300">
+                      <span className="font-mono text-[0.72rem] text-sky-300">
                         {layer.scrollFactorX.toFixed(2)}×
                       </span>
                       <button
@@ -607,8 +611,8 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
               </div>
 
               {viewTab === 'editor' && (
-                <div className="flex items-center gap-1 text-[11px]">
-                  <span className="font-mono text-[10px] text-slate-400 mr-1">
+                <div className="flex items-center gap-1 text-[0.78rem]">
+                  <span className="font-mono text-[0.72rem] text-slate-400 mr-1">
                     {Math.round(editorZoom * 100)}%
                   </span>
                   {[1, 2, 3, 4].map((z) => (
@@ -616,7 +620,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       key={z}
                       type="button"
                       onClick={() => setEditorZoom(z)}
-                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] cursor-pointer ${
+                      className={`rounded px-1.5 py-0.5 font-mono text-[0.72rem] cursor-pointer ${
                         Math.abs(editorZoom - z) < 0.05
                           ? 'bg-sky-600 text-white'
                           : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -631,7 +635,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       setEditorZoom(2);
                       setEditorPan({ x: 16, y: 16 });
                     }}
-                    className="ml-1 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-white cursor-pointer"
+                    className="ml-1 rounded bg-slate-800 px-1.5 py-0.5 text-[0.72rem] text-slate-300 hover:text-white cursor-pointer"
                   >
                     Centrar
                   </button>
@@ -785,7 +789,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                           }`}
                         >
                           <span
-                            className={`pointer-events-none absolute top-1 left-2 whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold shadow ${palette.badge}`}
+                            className={`pointer-events-none absolute top-1 left-2 whitespace-nowrap rounded px-1.5 py-0.5 text-[0.72rem] font-semibold shadow ${palette.badge}`}
                           >
                             {layer.name} (X:{leftPct}–{rightPct}% · Y:{topPct}–{botPct}%)
                           </span>
@@ -834,7 +838,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                     })}
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[0.78rem] text-slate-400">
                   Haz clic en cualquier banda para seleccionarla, arrastra sus tiradores superior/inferior para definir el recorte de cada capa (rueda = zoom, botón central = mover) y luego pulsa <strong className="text-emerald-300">2. Simular Parallax</strong>.
                 </p>
               </>
@@ -868,7 +872,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       {playing ? 'Pausa' : 'Scroll'}
                     </button>
 
-                    <label className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <label className="flex items-center gap-1.5 text-[0.78rem] text-slate-400">
                       <span>Vel:</span>
                       <input
                         type="range"
@@ -884,7 +888,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <label className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <label className="flex items-center gap-1.5 text-[0.78rem] text-slate-400">
                       <span>Cámara X:</span>
                       <input
                         type="range"
@@ -902,7 +906,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       />
                     </label>
 
-                    <label className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <label className="flex items-center gap-1.5 text-[0.78rem] text-slate-400">
                       <span>Cielo:</span>
                       <input
                         type="color"
@@ -918,7 +922,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                           key={z}
                           type="button"
                           onClick={() => setPreviewScale(z)}
-                          className={`rounded px-1.5 py-0.5 font-mono text-[10px] cursor-pointer ${
+                          className={`rounded px-1.5 py-0.5 font-mono text-[0.72rem] cursor-pointer ${
                             previewScale === z
                               ? 'bg-sky-600 text-white'
                               : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -967,7 +971,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
             {selectedLayer ? (
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-400">
                     Propiedades de Capa
                   </span>
                   <input
@@ -980,11 +984,11 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
 
                 {selectedLayer.sourceType === 'band' && (
                   <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-2.5">
-                    <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                    <span className="block text-[0.72rem] font-semibold uppercase text-slate-400">
                       Área de recorte (X e Y)
                     </span>
                     <div className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Inicio X (%)</span>
+                      <span className="text-[0.72rem] text-slate-400">Inicio X (%)</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="range"
@@ -1007,13 +1011,13 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                               startXPct: Math.max(0, Math.min(99, Number(e.target.value) || 0))
                             })
                           }
-                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[11px] text-slate-200"
+                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[0.78rem] text-slate-200"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Fin X (%)</span>
+                      <span className="text-[0.72rem] text-slate-400">Fin X (%)</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="range"
@@ -1036,13 +1040,13 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                               endXPct: Math.max(1, Math.min(100, Number(e.target.value) || 1))
                             })
                           }
-                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[11px] text-slate-200"
+                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[0.78rem] text-slate-200"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-0.5 border-t border-slate-800/80 pt-1.5">
-                      <span className="text-[10px] text-slate-400">Inicio Y (%)</span>
+                      <span className="text-[0.72rem] text-slate-400">Inicio Y (%)</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="range"
@@ -1065,13 +1069,13 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                               startYPct: Math.max(0, Math.min(99, Number(e.target.value) || 0))
                             })
                           }
-                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[11px] text-slate-200"
+                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[0.78rem] text-slate-200"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-0.5">
-                      <span className="text-[10px] text-slate-400">Fin Y (%)</span>
+                      <span className="text-[0.72rem] text-slate-400">Fin Y (%)</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="range"
@@ -1094,7 +1098,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                               endYPct: Math.max(1, Math.min(100, Number(e.target.value) || 1))
                             })
                           }
-                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[11px] text-slate-200"
+                          className="w-14 rounded border border-slate-700 bg-[#14171f] px-1.5 py-0.5 text-right font-mono text-[0.78rem] text-slate-200"
                         />
                       </div>
                     </div>
@@ -1103,7 +1107,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
 
                 <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-2.5">
                   <label className="block space-y-0.5">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-[0.72rem] text-slate-400">
                       <span>Velocidad Parallax (X)</span>
                       <span className="font-mono text-sky-300">
                         {selectedLayer.scrollFactorX.toFixed(2)}×
@@ -1123,7 +1127,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                   </label>
 
                   <label className="block space-y-0.5">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-[0.72rem] text-slate-400">
                       <span>Desplazamiento vertical (Offset Y)</span>
                       <span className="font-mono text-slate-200">{selectedLayer.offsetY} px</span>
                     </div>
@@ -1143,7 +1147,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
 
                 <div className="space-y-2 rounded-md border border-slate-800 bg-[#181c24] p-2.5">
                   <label className="flex items-center justify-between cursor-pointer">
-                    <span className="text-[11px] text-slate-200">Seamless Horizontal</span>
+                    <span className="text-[0.78rem] text-slate-200">Seamless Horizontal</span>
                     <input
                       type="checkbox"
                       checked={selectedLayer.makeSeamless}
@@ -1157,7 +1161,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                   {selectedLayer.makeSeamless && (
                     <>
                       <label className="block space-y-1">
-                        <span className="text-[10px] text-slate-400">Método de empalme</span>
+                        <span className="text-[0.72rem] text-slate-400">Método de empalme</span>
                         <select
                           value={selectedLayer.seamlessMode}
                           onChange={(e) =>
@@ -1165,7 +1169,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                               seamlessMode: e.target.value as SeamlessMode
                             })
                           }
-                          className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[11px] text-slate-200"
+                          className="w-full rounded border border-slate-700 bg-[#14171f] px-2 py-1 text-[0.78rem] text-slate-200"
                         >
                           <option value="blend">Crossfade en bordes</option>
                           <option value="mirror">Simetría / Espejo en bordes</option>
@@ -1173,7 +1177,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
                       </label>
 
                       <label className="block space-y-0.5">
-                        <div className="flex justify-between text-[10px] text-slate-400">
+                        <div className="flex justify-between text-[0.72rem] text-slate-400">
                           <span>Solapamiento</span>
                           <span className="font-mono text-slate-200">
                             {selectedLayer.seamlessOverlapPct}%
@@ -1199,7 +1203,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
 
                 <div className="space-y-1.5 rounded-md border border-slate-800 bg-[#181c24] p-2.5">
                   <label className="block space-y-0.5">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-[0.72rem] text-slate-400">
                       <span>Tinte atmosférico (profundidad)</span>
                       <span className="font-mono text-slate-200">
                         {selectedLayer.atmosphereTintPct}%
@@ -1229,7 +1233,7 @@ export const ParallaxModal: React.FC<ParallaxModalProps> = ({ isOpen, onClose })
 
         {/* Footer */}
         <footer className="flex h-14 shrink-0 items-center justify-between border-t border-slate-800 bg-[#14171f] px-5 text-xs">
-          <span className="truncate max-w-md text-[11px] text-emerald-400">
+          <span className="truncate max-w-md text-[0.78rem] text-emerald-400">
             {exportStatus ?? ''}
           </span>
           <div className="flex items-center gap-2.5">

@@ -1,0 +1,35 @@
+appId: com.pixeles.studio
+productName: Pixeles
+copyright: Copyright © 2026 Pixeles
+directories:
+  output: dist
+  buildResources: resources
+asar: true
+files:
+  - out/**/*
+  - resources/**/*
+  - '!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}'
+  - '!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}'
+  - '!**/node_modules/*.d.ts'
+  - '!**/node_modules/.bin'
+  - '!**/*.map'
+linux:
+  target:
+    - deb
+  icon: resources/icon.png
+  category: Graphics
+  maintainer: Jucagovi <jc.gomez@edu.gva.es>
+  synopsis: Generador de pixel art listo para producción en videojuegos
+  description: Aplicación de escritorio para transformar ilustraciones y hojas de referencia en tilesets modulares, props, animaciones .aseprite y fondos parallax.
+deb:
+  packageCategory: graphics
+  priority: optional
+win:
+  target:
+    - nsis
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

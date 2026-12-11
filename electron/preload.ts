@@ -31,8 +31,14 @@ export interface BatchProgressPayload {
   result: BatchWorkerResult;
 }
 
+export interface SessionOpenResult {
+  sessionPath: string;
+  sessionName: string;
+  data: unknown | null;
+}
+
 export interface PixelForgeAPI {
-  openImageDialog: () => Promise<OpenedImagePayload | null>;
+  openImageDialog: (defaultPath?: string) => Promise<OpenedImagePayload | null>;
   readImageFromPath: (filePath: string) => Promise<OpenedImagePayload | null>;
   saveFileDialog: (options: SaveFileOptions) => Promise<string | null>;
   openInAseprite: (
@@ -42,11 +48,16 @@ export interface PixelForgeAPI {
   selectExecutableDialog: () => Promise<string | null>;
   selectBatchFiles: () => Promise<string[]>;
   selectBatchFolder: () => Promise<string[]>;
-  selectOutputFolder: () => Promise<string | null>;
+  selectOutputFolder: (defaultPath?: string) => Promise<string | null>;
   saveFilesToFolder: (options: {
     folderPath: string;
     files: Array<{ fileName: string; data: Uint8Array | string }>;
   }) => Promise<string[]>;
+  readUserLayouts: () => Promise<unknown | null>;
+  writeUserLayouts: (payload: unknown) => Promise<void>;
+  createSession: (initialData: unknown) => Promise<SessionOpenResult | null>;
+  openSession: () => Promise<SessionOpenResult | null>;
+  saveSession: (options: { sessionPath: string; data: unknown }) => Promise<void>;
   startBatch: (
     options: BatchStartOptions
   ) => Promise<{ total: number; succeeded: number; failed: number; cancelled: boolean }>;
@@ -55,7 +66,7 @@ export interface PixelForgeAPI {
 }
 
 const api: PixelForgeAPI = {
-  openImageDialog: () => ipcRenderer.invoke('dialog:openImage'),
+  openImageDialog: (defaultPath) => ipcRenderer.invoke('dialog:openImage', defaultPath),
   readImageFromPath: (filePath: string) => ipcRenderer.invoke('file:readImage', filePath),
   saveFileDialog: (options) => ipcRenderer.invoke('dialog:saveFile', options),
   openInAseprite: (filePath, executablePath) =>
@@ -63,8 +74,13 @@ const api: PixelForgeAPI = {
   selectExecutableDialog: () => ipcRenderer.invoke('dialog:selectExecutable'),
   selectBatchFiles: () => ipcRenderer.invoke('dialog:selectBatchFiles'),
   selectBatchFolder: () => ipcRenderer.invoke('dialog:selectBatchFolder'),
-  selectOutputFolder: () => ipcRenderer.invoke('dialog:selectOutputFolder'),
+  selectOutputFolder: (defaultPath) => ipcRenderer.invoke('dialog:selectOutputFolder', defaultPath),
   saveFilesToFolder: (options) => ipcRenderer.invoke('fs:saveFilesToFolder', options),
+  readUserLayouts: () => ipcRenderer.invoke('layouts:readUser'),
+  writeUserLayouts: (payload) => ipcRenderer.invoke('layouts:writeUser', payload),
+  createSession: (initialData) => ipcRenderer.invoke('session:create', initialData),
+  openSession: () => ipcRenderer.invoke('session:open'),
+  saveSession: (options) => ipcRenderer.invoke('session:save', options),
   startBatch: (options) => ipcRenderer.invoke('batch:start', options),
   cancelBatch: () => ipcRenderer.invoke('batch:cancel'),
   onBatchProgress: (cb) => {
